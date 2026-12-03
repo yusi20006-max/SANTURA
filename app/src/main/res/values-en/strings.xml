@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">SANTURA Academy</string>
     <string name="app_tagline">Learn the Art of Santur</string>
-    <string name="phase1_badge">Phase 1 • Architecture Foundation</string>
+    <string name="phase1_badge">Phase 3 • Software Complete</string>
     <string name="placeholder_status_badge">Preview Feature (In Progress)</string>
     <string name="pending_expert_validation_badge">Pending Music Expert Validation</string>
     <string name="sample_demo_badge">Architecture Sample</string>
@@ -17,10 +17,10 @@
     <string name="screen_dashboard_title">Main Dashboard</string>
     <string name="screen_learning_path_title">Learning Path</string>
     <string name="screen_lesson_overview_title">Lesson Overview</string>
-    <string name="screen_lesson_activity_title">Lesson Activity (Preview)</string>
+    <string name="screen_lesson_activity_title">Lesson Activity</string>
     <string name="screen_santur_layout_title">Santur Instrument Layout</string>
     <string name="screen_mic_setup_title">Microphone Setup and Calibration</string>
-    <string name="screen_practice_title">Practice (Preview)</string>
+    <string name="screen_practice_title">Practice Room</string>
     <string name="screen_progress_title">Learning Progress</string>
     <string name="screen_parent_dashboard_title">Parent Dashboard (Preview)</string>
     <string name="screen_settings_title">Settings</string>

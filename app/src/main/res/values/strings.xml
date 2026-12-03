@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">آکادمی سنتورا</string>
     <string name="app_tagline">آکادمی هوشمند آموزش سنتور</string>
-    <string name="phase1_badge">فاز ۱ • پایه معماری</string>
+    <string name="phase1_badge">فاز ۳ • تکمیل نرم‌افزاری</string>
     <string name="placeholder_status_badge">قابلیت پیش‌نمایش (ناتمام)</string>
     <string name="pending_expert_validation_badge">در انتظار تأیید کارشناسی موسیقی</string>
     <string name="sample_demo_badge">نمونه معماری</string>
@@ -17,10 +17,10 @@
     <string name="screen_dashboard_title">پیشخوان اصلی</string>
     <string name="screen_learning_path_title">مسیر یادگیری</string>
     <string name="screen_lesson_overview_title">نمای کلی درس</string>
-    <string name="screen_lesson_activity_title">فعالیت درس (پیش‌نمایش)</string>
+    <string name="screen_lesson_activity_title">فعالیت درس</string>
     <string name="screen_santur_layout_title">چیدمان ساز سنتور</string>
     <string name="screen_mic_setup_title">تنظیم و کالیبراسیون میکروفون</string>
-    <string name="screen_practice_title">تمرین (پیش‌نمایش)</string>
+    <string name="screen_practice_title">اتاق تمرین</string>
     <string name="screen_progress_title">پیشرفت یادگیری</string>
     <string name="screen_parent_dashboard_title">داشبورد والدین (پیش‌نمایش)</string>
     <string name="screen_settings_title">تنظیمات</string>
