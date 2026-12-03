@@ -122,7 +122,7 @@ class Phase4CDatabaseLifecycleRegressionTest {
             assertEquals(1, progressRepo.observePracticeSessions(learnerBId).first().size)
             assertEquals(1, progressRepo.observeLessonCompletions(learnerBId).first().size)
             assertEquals(1, progressRepo.observeLearningHistory(learnerBId).first().size)
-            assertEquals(1, learnerRepo.getAllLearnersSnapshot().size + 1) // A and B profiles are not progress rows.
+            assertEquals(2, learnerRepo.getAllLearnersSnapshot().size)
             assertEquals(learnerBId, learnerRepo.activeLearnerId.first())
         } finally {
             db2.close()
