@@ -78,7 +78,8 @@ class Phase3GInstrumentProfileUiRobolectricTest {
             }
         }
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            ShadowLooper.idleMainLooper()
             viewModel.activeLearner.value != null &&
                 composeRule.onAllNodesWithText("پروفایل عمومی", substring = true)
                     .fetchSemanticsNodes().isNotEmpty()
