@@ -22,7 +22,6 @@ import com.example.santuracademy.audio.RecordingState
 import com.example.santuracademy.audio.SignalDiagnostics
 import com.example.santuracademy.audio.SignalQuality
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -36,7 +35,7 @@ import javax.xml.parsers.DocumentBuilderFactory
  * Phase 2-E Task H: Resources, Translations, Typography, RTL & Developer Diagnostics UI Tests.
  *
  * Verifies:
- * - Honest Dastkhat font status (no fake rename; explicit Vazirmatn fallback metadata)
+ * - Official Dastkhat font assets, weights, and bundled SIL OFL license
  * - All 15 Material 3 typography slots unified under [SanturAppFontFamily]
  * - 100% string resource key parity between default Persian (`res/values/strings.xml`) and English (`res/values-en/strings.xml`)
  * - RTL layout direction and mixed Persian/Latin rendering across calibration & tuning screens
@@ -51,14 +50,35 @@ class ResourcesAndTypographyRobolectricTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun `typography configuration honestly reports Dastkhat absence and unifies all 15 M3 styles under SanturAppFontFamily`() {
-        assertFalse(
-            "IS_OFFICIAL_DASTKHAT_BUNDLED must remain false until licensed dastkhat.ttf is provided",
+    fun `official Dastkhat assets are bundled and all 15 M3 styles use the unified family`() {
+        assertTrue(
+            "Official Dastkhat font must be bundled",
             SanturTypographyConfig.IS_OFFICIAL_DASTKHAT_BUNDLED
         )
         assertEquals("Dastkhat", SanturTypographyConfig.TARGET_OFFICIAL_FONT_NAME)
-        assertEquals("Vazirmatn", SanturTypographyConfig.ACTIVE_FALLBACK_FONT_NAME)
-        assertEquals("app/src/main/res/font/dastkhat.ttf", SanturTypographyConfig.REQUIRED_LOCAL_FONT_PATH)
+        assertEquals("Dastkhat", SanturTypographyConfig.ACTIVE_FONT_NAME)
+        assertEquals("SIL Open Font License 1.1", SanturTypographyConfig.FONT_LICENSE)
+        assertEquals("app/src/main/res/font/dastkhat_regular.ttf", SanturTypographyConfig.REQUIRED_LOCAL_FONT_PATH)
+
+        val resourceCandidates = listOf(File("src/main/res/font"), File("app/src/main/res/font"))
+        val fontDir = resourceCandidates.firstOrNull { it.exists() && it.isDirectory }
+            ?: error("Could not locate font resource directory")
+        listOf(
+            "dastkhat_light.ttf",
+            "dastkhat_regular.ttf",
+            "dastkhat_medium.ttf",
+            "dastkhat_semibold.ttf",
+            "dastkhat_bold.ttf",
+            "dastkhat_extrabold.ttf"
+        ).forEach { fontName ->
+            assertTrue("Missing bundled font: $fontName", File(fontDir, fontName).isFile)
+        }
+
+        val licenseCandidates = listOf(
+            File("src/main/assets/fonts/OFL.txt"),
+            File("app/src/main/assets/fonts/OFL.txt")
+        )
+        assertTrue("Dastkhat OFL license must ship with the app source", licenseCandidates.any { it.isFile })
 
         for (isChild in listOf(false, true)) {
             val typo = buildSanturTypography(isChildMode = isChild)

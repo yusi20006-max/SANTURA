@@ -68,36 +68,34 @@ object SanturColors {
 }
 
 /**
- * Explicit typography configuration & fallback metadata (Phase 2-E Task A).
+ * Bundled application typography.
  *
- * Official target font: Dastkhat (https://dastyar.io/dastkhat).
- * Because a legally licensed local `dastkhat.ttf` asset is not present in this repository and
- * Dastkhat is not published on Google Fonts, bundled Vazirmatn is retained as an explicitly
- * documented temporary fallback. Do NOT fake or rename Vazirmatn to Dastkhat.
+ * Dastkhat is the single Persian and Latin UI family used throughout SANTURA.
+ * Static TTF weights and the SIL Open Font License are bundled locally, so the app
+ * does not fetch fonts or make network requests at runtime.
  */
 object SanturTypographyConfig {
     const val TARGET_OFFICIAL_FONT_NAME = "Dastkhat"
     const val TARGET_OFFICIAL_FONT_URL = "https://dastyar.io/dastkhat"
-    const val REQUIRED_LOCAL_FONT_PATH = "app/src/main/res/font/dastkhat.ttf"
-    const val ACTIVE_FALLBACK_FONT_NAME = "Vazirmatn"
-    const val IS_OFFICIAL_DASTKHAT_BUNDLED = false
+    const val REQUIRED_LOCAL_FONT_PATH = "app/src/main/res/font/dastkhat_regular.ttf"
+    const val ACTIVE_FONT_NAME = "Dastkhat"
+    const val FONT_LICENSE = "SIL Open Font License 1.1"
+    const val FONT_LICENSE_PATH = "app/src/main/assets/fonts/OFL.txt"
+    const val IS_OFFICIAL_DASTKHAT_BUNDLED = true
 }
 
 /**
- * Single unified application font family across all Persian and Latin text.
- * Maps all standard weights explicitly so bold/semibold text never silently falls back to Roboto.
+ * One bundled typeface family for Persian and Latin text.
+ * Three static weights are mapped explicitly for consistent rendering from API 24 onward.
  */
 val SanturAppFontFamily = FontFamily(
-    Font(R.font.vazirmatn, FontWeight.Light),
-    Font(R.font.vazirmatn, FontWeight.Normal),
-    Font(R.font.vazirmatn, FontWeight.Medium),
-    Font(R.font.vazirmatn, FontWeight.SemiBold),
-    Font(R.font.vazirmatn, FontWeight.Bold),
-    Font(R.font.vazirmatn, FontWeight.ExtraBold)
+    Font(R.font.dastkhat_light, FontWeight.Light),
+    Font(R.font.dastkhat_regular, FontWeight.Normal),
+    Font(R.font.dastkhat_medium, FontWeight.Medium),
+    Font(R.font.dastkhat_semibold, FontWeight.SemiBold),
+    Font(R.font.dastkhat_bold, FontWeight.Bold),
+    Font(R.font.dastkhat_extrabold, FontWeight.ExtraBold)
 )
-
-// Backward-compatible alias retained for existing references
-val VazirmatnFontFamily: FontFamily = SanturAppFontFamily
 
 private val AdultLightColorScheme = lightColorScheme(
     primary = SanturColors.DeepTurquoise,
