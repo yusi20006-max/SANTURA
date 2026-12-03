@@ -89,12 +89,12 @@ object SanturTypographyConfig {
  * Three static weights are mapped explicitly for consistent rendering from API 24 onward.
  */
 val SanturAppFontFamily = FontFamily(
-    Font(R.font.dastkhat_regular, FontWeight.Light),
+    Font(R.font.dastkhat_light, FontWeight.Light),
     Font(R.font.dastkhat_regular, FontWeight.Normal),
     Font(R.font.dastkhat_medium, FontWeight.Medium),
-    Font(R.font.dastkhat_medium, FontWeight.SemiBold),
+    Font(R.font.dastkhat_semibold, FontWeight.SemiBold),
     Font(R.font.dastkhat_bold, FontWeight.Bold),
-    Font(R.font.dastkhat_bold, FontWeight.ExtraBold)
+    Font(R.font.dastkhat_extrabold, FontWeight.ExtraBold)
 )
 
 private val AdultLightColorScheme = lightColorScheme(

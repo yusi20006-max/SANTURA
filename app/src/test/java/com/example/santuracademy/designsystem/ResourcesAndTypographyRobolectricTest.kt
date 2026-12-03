@@ -63,7 +63,14 @@ class ResourcesAndTypographyRobolectricTest {
         val resourceCandidates = listOf(File("src/main/res/font"), File("app/src/main/res/font"))
         val fontDir = resourceCandidates.firstOrNull { it.exists() && it.isDirectory }
             ?: error("Could not locate font resource directory")
-        listOf("dastkhat_regular.ttf", "dastkhat_medium.ttf", "dastkhat_bold.ttf").forEach { fontName ->
+        listOf(
+            "dastkhat_light.ttf",
+            "dastkhat_regular.ttf",
+            "dastkhat_medium.ttf",
+            "dastkhat_semibold.ttf",
+            "dastkhat_bold.ttf",
+            "dastkhat_extrabold.ttf"
+        ).forEach { fontName ->
             assertTrue("Missing bundled font: $fontName", File(fontDir, fontName).isFile)
         }
 
