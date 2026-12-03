@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   verify:
-    name: Build, unit tests, and lint
+    name: Build, unit tests, lint, and debug APK artifact
     runs-on: ubuntu-latest
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
@@ -51,3 +51,45 @@ jobs:
 
       - name: Run unit tests, debug build, and lint
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+
+      - name: Prepare debug APK artifact and provenance
+        id: artifact_metadata
+        shell: bash
+        run: |
+          VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          VERSION_CODE="$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -n 1)"
+          test -n "$VERSION_NAME"
+          test -n "$VERSION_CODE"
+          APK_SOURCE="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK_SOURCE"
+          mkdir -p dist
+          APK_NAME="SANTURA-${VERSION_NAME}-${VERSION_CODE}-debug.apk"
+          cp "$APK_SOURCE" "dist/$APK_NAME"
+          (
+            cd dist
+            sha256sum "$APK_NAME" > SHA256SUMS.txt
+          )
+          {
+            echo "application_id=com.santura.academy"
+            echo "version_name=$VERSION_NAME"
+            echo "version_code=$VERSION_CODE"
+            echo "build_type=debug"
+            echo "commit_sha=$GITHUB_SHA"
+            echo "run_id=$GITHUB_RUN_ID"
+            echo "run_number=$GITHUB_RUN_NUMBER"
+            echo "run_attempt=$GITHUB_RUN_ATTEMPT"
+            echo "built_at_utc=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo "signing=ephemeral GitHub Actions debug keystore"
+            echo "intended_use=physical-device smoke testing only"
+            echo "not_for=production distribution or release upgrade"
+          } > dist/BUILD-INFO.txt
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SANTURA-${{ steps.artifact_metadata.outputs.version_name }}-${{ steps.artifact_metadata.outputs.version_code }}-debug-run-${{ github.run_number }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
