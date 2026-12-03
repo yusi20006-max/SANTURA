@@ -3,7 +3,7 @@
 ## Dastkhat
 
 - Family: Dastkhat Main
-- Bundled weights: Regular, Medium, Bold
+- Bundled weights: Light, Regular, Medium, SemiBold, Bold, ExtraBold
 - Official source: https://github.com/dastyar-io/dastkhat-font
 - Project page: https://dastyar.io/dastkhat
 - License: SIL Open Font License 1.1
