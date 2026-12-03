@@ -39,7 +39,7 @@ jobs:
       - name: Generate ephemeral debug signing key
         run: |
           keytool -genkeypair -v \
-            -keystore app/debug.keystore \
+            -keystore debug.keystore \
             -storepass android \
             -alias androiddebugkey \
             -keypass android \
