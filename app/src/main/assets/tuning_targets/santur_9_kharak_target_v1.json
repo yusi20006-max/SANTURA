@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataVersion": "0.1.0-pending-validation",
+  "instrumentId": "iranian_santur_9_kharak",
+  "instrumentNameFa": "سنتور ایرانی ۹ خرک",
+  "instrumentNameEn": "Iranian 9-Kharak Santur",
+  "instrumentFamily": "santur",
+  "kharakOrCourseCount": 9,
+  "validationStatus": "PENDING_EXPERT_VALIDATION",
+  "sourceAttribution": "SANTURA Academy Structural Draft — Awaiting Iranian Santur Expert Validation (No third-party tuning table imported)",
+  "notesFa": "ساختار ۲۷ جایگاه در سه گروه سیمی (زرد، سفید، پشت‌خرک) جهت زیرساخت کوک‌سنجی تعریف شده است. تمام فرکانس‌های هدف تا پیش از تأیید رسمی کارشناس سنتور خالی (null) و در وضعیت PENDING_EXPERT_VALIDATION باقی می‌مانند.",
+  "tuningSystem": {
+    "tuningSystemId": "santur_pending_expert_tuning_v1",
+    "displayNameFa": "سیستم کوک سنتور (در انتظار تأیید کارشناسی)",
+    "displayNameEn": "Santur Tuning System (Pending Expert Validation)",
+    "descriptionFa": "کوک سنتور ایرانی از نظام ۱۲ پرده‌ای مساوی پیانو پیروی نمی‌کند و دارای فواصل ویژه و ربع‌پرده‌هاست. مقادیر دقیق فرکانس هدف پس از تأیید کارشناس موسیقی ثبت خواهد شد.",
+    "referenceFrequencyHz": null,
+    "validationStatus": "PENDING_EXPERT_VALIDATION",
+    "sourceAttribution": "SANTURA Academy — Pending Expert Musical Validation"
+  },
+  "stringGroups": [
+    {
+      "groupId": "yellow_strings",
+      "role": "YELLOW",
+      "displayNameFa": "سیم‌های زرد",
+      "displayNameEn": "Yellow Strings",
+      "positions": [
+        { "positionId": "santur9_yellow_01", "groupId": "yellow_strings", "orderIndex": 1, "displayLabelFa": "زرد خرک ۱", "shortLabelFa": "زرد ۱", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_02", "groupId": "yellow_strings", "orderIndex": 2, "displayLabelFa": "زرد خرک ۲", "shortLabelFa": "زرد ۲", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_03", "groupId": "yellow_strings", "orderIndex": 3, "displayLabelFa": "زرد خرک ۳", "shortLabelFa": "زرد ۳", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_04", "groupId": "yellow_strings", "orderIndex": 4, "displayLabelFa": "زرد خرک ۴", "shortLabelFa": "زرد ۴", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_05", "groupId": "yellow_strings", "orderIndex": 5, "displayLabelFa": "زرد خرک ۵", "shortLabelFa": "زرد ۵", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_06", "groupId": "yellow_strings", "orderIndex": 6, "displayLabelFa": "زرد خرک ۶", "shortLabelFa": "زرد ۶", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_07", "groupId": "yellow_strings", "orderIndex": 7, "displayLabelFa": "زرد خرک ۷", "shortLabelFa": "زرد ۷", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_08", "groupId": "yellow_strings", "orderIndex": 8, "displayLabelFa": "زرد خرک ۸", "shortLabelFa": "زرد ۸", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_yellow_09", "groupId": "yellow_strings", "orderIndex": 9, "displayLabelFa": "زرد خرک ۹", "shortLabelFa": "زرد ۹", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." }
+      ]
+    },
+    {
+      "groupId": "white_strings",
+      "role": "WHITE",
+      "displayNameFa": "سیم‌های سفید",
+      "displayNameEn": "White Strings",
+      "positions": [
+        { "positionId": "santur9_white_01", "groupId": "white_strings", "orderIndex": 1, "displayLabelFa": "سفید خرک ۱", "shortLabelFa": "سفید ۱", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_02", "groupId": "white_strings", "orderIndex": 2, "displayLabelFa": "سفید خرک ۲", "shortLabelFa": "سفید ۲", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_03", "groupId": "white_strings", "orderIndex": 3, "displayLabelFa": "سفید خرک ۳", "shortLabelFa": "سفید ۳", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_04", "groupId": "white_strings", "orderIndex": 4, "displayLabelFa": "سفید خرک ۴", "shortLabelFa": "سفید ۴", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_05", "groupId": "white_strings", "orderIndex": 5, "displayLabelFa": "سفید خرک ۵", "shortLabelFa": "سفید ۵", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_06", "groupId": "white_strings", "orderIndex": 6, "displayLabelFa": "سفید خرک ۶", "shortLabelFa": "سفید ۶", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_07", "groupId": "white_strings", "orderIndex": 7, "displayLabelFa": "سفید خرک ۷", "shortLabelFa": "سفید ۷", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_08", "groupId": "white_strings", "orderIndex": 8, "displayLabelFa": "سفید خرک ۸", "shortLabelFa": "سفید ۸", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_white_09", "groupId": "white_strings", "orderIndex": 9, "displayLabelFa": "سفید خرک ۹", "shortLabelFa": "سفید ۹", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." }
+      ]
+    },
+    {
+      "groupId": "posht_kharak_strings",
+      "role": "POSHT_KHARAK",
+      "displayNameFa": "سیم‌های پشت‌خرک",
+      "displayNameEn": "Posht-Kharak Strings",
+      "positions": [
+        { "positionId": "santur9_posht_01", "groupId": "posht_kharak_strings", "orderIndex": 1, "displayLabelFa": "پشت‌خرک ۱", "shortLabelFa": "پشت ۱", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_02", "groupId": "posht_kharak_strings", "orderIndex": 2, "displayLabelFa": "پشت‌خرک ۲", "shortLabelFa": "پشت ۲", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_03", "groupId": "posht_kharak_strings", "orderIndex": 3, "displayLabelFa": "پشت‌خرک ۳", "shortLabelFa": "پشت ۳", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_04", "groupId": "posht_kharak_strings", "orderIndex": 4, "displayLabelFa": "پشت‌خرک ۴", "shortLabelFa": "پشت ۴", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_05", "groupId": "posht_kharak_strings", "orderIndex": 5, "displayLabelFa": "پشت‌خرک ۵", "shortLabelFa": "پشت ۵", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_06", "groupId": "posht_kharak_strings", "orderIndex": 6, "displayLabelFa": "پشت‌خرک ۶", "shortLabelFa": "پشت ۶", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_07", "groupId": "posht_kharak_strings", "orderIndex": 7, "displayLabelFa": "پشت‌خرک ۷", "shortLabelFa": "پشت ۷", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_08", "groupId": "posht_kharak_strings", "orderIndex": 8, "displayLabelFa": "پشت‌خرک ۸", "shortLabelFa": "پشت ۸", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." },
+        { "positionId": "santur9_posht_09", "groupId": "posht_kharak_strings", "orderIndex": 9, "displayLabelFa": "پشت‌خرک ۹", "shortLabelFa": "پشت ۹", "targetFrequencyHz": null, "referenceFrequencyHz": null, "validationStatus": "PENDING_EXPERT_VALIDATION", "notesFa": "فرکانس هدف در انتظار تأیید کارشناس سنتور است." }
+      ]
+    }
+  ]
+}

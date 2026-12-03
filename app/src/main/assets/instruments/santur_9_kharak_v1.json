@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.0.0",
+  "profileId": "iranian_santur_9_kharak",
+  "profileVersion": "1.0.0-draft",
+  "validationStatus": "PENDING_EXPERT_VALIDATION",
+  "identity": {
+    "id": "iranian_santur_9_kharak",
+    "family": "santur",
+    "persianName": "سنتور ایرانی ۹ خرک",
+    "englishName": "Iranian 9-Kharak Santur",
+    "origin": "ایران",
+    "descriptionFa": "پروفایل داده‌محور پایه برای سنتور ۹ خرک ایرانی. ساختار هندسی و جایگاه خرک‌ها جهت نمایش معماری فاز ۱ تعریف شده و نگاشت دقیق نت‌ها و کوک در انتظار تأیید کارشناس موسیقی است."
+  },
+  "model": {
+    "modelCode": "SANTUR_9K_STANDARD",
+    "kharakCount": 9,
+    "sideCount": 2,
+    "stringGroupsPerSide": 9,
+    "totalStringGroups": 18,
+    "stringsPerGroup": 4,
+    "estimatedTotalStrings": 72,
+    "bridgeArrangementFa": "۹ خرک در سمت راست (سیم‌های زرد) و ۹ خرک در سمت چپ (سیم‌های سفید و پشت‌خرک)"
+  },
+  "registerRange": {
+    "lowestSlotId": "R1_ZARD",
+    "highestSlotId": "L9_POSHT",
+    "validationStatus": "PENDING_EXPERT_VALIDATION",
+    "notesFa": "محدوده دقیق صوتی و فرکانسی بر اساس کوک نهایی پس از تأیید کارشناس موسیقی تکمیل می‌شود.",
+    "registers": [
+      {
+        "registerId": "ZARD",
+        "titleFa": "ناحیه سیم‌های زرد (سمت راست)",
+        "descriptionFa": "بازه بم‌تر ساز روی خرک‌های سمت راست (پوزیشن اول).",
+        "validationStatus": "PENDING_EXPERT_VALIDATION"
+      },
+      {
+        "registerId": "SEFID",
+        "titleFa": "ناحیه سیم‌های سفید (سمت چپ)",
+        "descriptionFa": "بازه میانی ساز روی خرک‌های سمت چپ (پوزیشن دوم).",
+        "validationStatus": "PENDING_EXPERT_VALIDATION"
+      },
+      {
+        "registerId": "POSHT_KHARAK",
+        "titleFa": "ناحیه پشت‌خرک (سمت چپ بالا)",
+        "descriptionFa": "بازه زیرتر ساز در بخش پشت خرک‌های سمت چپ (پوزیشن سوم).",
+        "validationStatus": "PENDING_EXPERT_VALIDATION"
+      }
+    ]
+  },
+  "stringGroups": [
+    {
+      "groupId": "R1",
+      "kharakIndex": 1,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۱ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.78, "normalizedY": 0.90, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.08, "endX": 0.92, "y": 0.90 },
+      "playableZones": [
+        { "slotId": "R1_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.70, "labelFa": "ناحیه زرد خرک ۱" }
+      ]
+    },
+    {
+      "groupId": "R2",
+      "kharakIndex": 2,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۲ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.77, "normalizedY": 0.80, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.10, "endX": 0.90, "y": 0.80 },
+      "playableZones": [
+        { "slotId": "R2_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.69, "labelFa": "ناحیه زرد خرک ۲" }
+      ]
+    },
+    {
+      "groupId": "R3",
+      "kharakIndex": 3,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۳ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.76, "normalizedY": 0.70, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.12, "endX": 0.88, "y": 0.70 },
+      "playableZones": [
+        { "slotId": "R3_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.68, "labelFa": "ناحیه زرد خرک ۳" }
+      ]
+    },
+    {
+      "groupId": "R4",
+      "kharakIndex": 4,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۴ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.75, "normalizedY": 0.60, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.14, "endX": 0.86, "y": 0.60 },
+      "playableZones": [
+        { "slotId": "R4_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.67, "labelFa": "ناحیه زرد خرک ۴" }
+      ]
+    },
+    {
+      "groupId": "R5",
+      "kharakIndex": 5,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۵ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.74, "normalizedY": 0.50, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.16, "endX": 0.84, "y": 0.50 },
+      "playableZones": [
+        { "slotId": "R5_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.66, "labelFa": "ناحیه زرد خرک ۵" }
+      ]
+    },
+    {
+      "groupId": "R6",
+      "kharakIndex": 6,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۶ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.73, "normalizedY": 0.40, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.18, "endX": 0.82, "y": 0.40 },
+      "playableZones": [
+        { "slotId": "R6_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.65, "labelFa": "ناحیه زرد خرک ۶" }
+      ]
+    },
+    {
+      "groupId": "R7",
+      "kharakIndex": 7,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۷ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.72, "normalizedY": 0.30, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.20, "endX": 0.80, "y": 0.30 },
+      "playableZones": [
+        { "slotId": "R7_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.64, "labelFa": "ناحیه زرد خرک ۷" }
+      ]
+    },
+    {
+      "groupId": "R8",
+      "kharakIndex": 8,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۸ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.71, "normalizedY": 0.20, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.22, "endX": 0.78, "y": 0.20 },
+      "playableZones": [
+        { "slotId": "R8_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.63, "labelFa": "ناحیه زرد خرک ۸" }
+      ]
+    },
+    {
+      "groupId": "R9",
+      "kharakIndex": 9,
+      "side": "RIGHT_ZARD",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۹ راست (زرد)",
+      "bridgePosition": { "normalizedX": 0.70, "normalizedY": 0.10, "sideLabelFa": "خرک راست" },
+      "stringSpan": { "startX": 0.24, "endX": 0.76, "y": 0.10 },
+      "playableZones": [
+        { "slotId": "R9_ZARD", "registerId": "ZARD", "strikeNormalizedX": 0.62, "labelFa": "ناحیه زرد خرک ۹" }
+      ]
+    },
+    {
+      "groupId": "L1",
+      "kharakIndex": 1,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۱ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.32, "normalizedY": 0.85, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.09, "endX": 0.91, "y": 0.85 },
+      "playableZones": [
+        { "slotId": "L1_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.40, "labelFa": "ناحیه سفید خرک ۱" },
+        { "slotId": "L1_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.22, "labelFa": "ناحیه پشت‌خرک ۱" }
+      ]
+    },
+    {
+      "groupId": "L2",
+      "kharakIndex": 2,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۲ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.33, "normalizedY": 0.75, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.11, "endX": 0.89, "y": 0.75 },
+      "playableZones": [
+        { "slotId": "L2_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.41, "labelFa": "ناحیه سفید خرک ۲" },
+        { "slotId": "L2_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.23, "labelFa": "ناحیه پشت‌خرک ۲" }
+      ]
+    },
+    {
+      "groupId": "L3",
+      "kharakIndex": 3,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۳ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.34, "normalizedY": 0.65, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.13, "endX": 0.87, "y": 0.65 },
+      "playableZones": [
+        { "slotId": "L3_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.42, "labelFa": "ناحیه سفید خرک ۳" },
+        { "slotId": "L3_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.24, "labelFa": "ناحیه پشت‌خرک ۳" }
+      ]
+    },
+    {
+      "groupId": "L4",
+      "kharakIndex": 4,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۴ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.35, "normalizedY": 0.55, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.15, "endX": 0.85, "y": 0.55 },
+      "playableZones": [
+        { "slotId": "L4_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.43, "labelFa": "ناحیه سفید خرک ۴" },
+        { "slotId": "L4_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.25, "labelFa": "ناحیه پشت‌خرک ۴" }
+      ]
+    },
+    {
+      "groupId": "L5",
+      "kharakIndex": 5,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۵ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.36, "normalizedY": 0.45, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.17, "endX": 0.83, "y": 0.45 },
+      "playableZones": [
+        { "slotId": "L5_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.44, "labelFa": "ناحیه سفید خرک ۵" },
+        { "slotId": "L5_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.26, "labelFa": "ناحیه پشت‌خرک ۵" }
+      ]
+    },
+    {
+      "groupId": "L6",
+      "kharakIndex": 6,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۶ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.37, "normalizedY": 0.35, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.19, "endX": 0.81, "y": 0.35 },
+      "playableZones": [
+        { "slotId": "L6_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.45, "labelFa": "ناحیه سفید خرک ۶" },
+        { "slotId": "L6_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.27, "labelFa": "ناحیه پشت‌خرک ۶" }
+      ]
+    },
+    {
+      "groupId": "L7",
+      "kharakIndex": 7,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۷ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.38, "normalizedY": 0.25, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.21, "endX": 0.79, "y": 0.25 },
+      "playableZones": [
+        { "slotId": "L7_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.46, "labelFa": "ناحیه سفید خرک ۷" },
+        { "slotId": "L7_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.28, "labelFa": "ناحیه پشت‌خرک ۷" }
+      ]
+    },
+    {
+      "groupId": "L8",
+      "kharakIndex": 8,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۸ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.39, "normalizedY": 0.15, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.23, "endX": 0.77, "y": 0.15 },
+      "playableZones": [
+        { "slotId": "L8_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.47, "labelFa": "ناحیه سفید خرک ۸" },
+        { "slotId": "L8_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.29, "labelFa": "ناحیه پشت‌خرک ۸" }
+      ]
+    },
+    {
+      "groupId": "L9",
+      "kharakIndex": 9,
+      "side": "LEFT_SEFID",
+      "stringsPerGroup": 4,
+      "labelFa": "خرک ۹ چپ (سفید و پشت‌خرک)",
+      "bridgePosition": { "normalizedX": 0.40, "normalizedY": 0.06, "sideLabelFa": "خرک چپ" },
+      "stringSpan": { "startX": 0.25, "endX": 0.75, "y": 0.06 },
+      "playableZones": [
+        { "slotId": "L9_SEFID", "registerId": "SEFID", "strikeNormalizedX": 0.48, "labelFa": "ناحیه سفید خرک ۹" },
+        { "slotId": "L9_POSHT", "registerId": "POSHT_KHARAK", "strikeNormalizedX": 0.30, "labelFa": "ناحیه پشت‌خرک ۹" }
+      ]
+    }
+  ],
+  "noteMappings": [
+    {
+      "slotId": "R1_ZARD",
+      "groupId": "R1",
+      "pitchLabelFa": "در انتظار تأیید کارشناسی",
+      "scientificNotation": null,
+      "referenceFrequencyHz": null,
+      "validationStatus": "PENDING_EXPERT_VALIDATION",
+      "expertReviewNoteFa": "جدول قطعی نت‌ها و فرکانس مرجع در فاز ۱ ثبت نمی‌شود و نیازمند تأیید استاد سنتور است."
+    },
+    {
+      "slotId": "L1_SEFID",
+      "groupId": "L1",
+      "pitchLabelFa": "در انتظار تأیید کارشناسی",
+      "scientificNotation": null,
+      "referenceFrequencyHz": null,
+      "validationStatus": "PENDING_EXPERT_VALIDATION",
+      "expertReviewNoteFa": "نگاشت نت و ربع‌پرده‌ها پس از بررسی کارشناسی اضافه خواهد شد."
+    },
+    {
+      "slotId": "L1_POSHT",
+      "groupId": "L1",
+      "pitchLabelFa": "در انتظار تأیید کارشناسی",
+      "scientificNotation": null,
+      "referenceFrequencyHz": null,
+      "validationStatus": "PENDING_EXPERT_VALIDATION",
+      "expertReviewNoteFa": "نسبت دقیق صداهای پشت‌خرک نیازمند تأیید کارشناسی است."
+    }
+  ],
+  "tuningConfiguration": {
+    "defaultTuningProfileId": "pending_primary_tuning",
+    "referenceStandardA4Hz": null,
+    "tuningModeLabelFa": "کوک مرجع تعریف نشده (در انتظار تأیید کارشناسی)",
+    "validationStatus": "PENDING_EXPERT_VALIDATION",
+    "notesFa": "کوک‌های سنتور ایرانی شامل ربع‌پرده‌ها (سُری و کُرُن) هستند و در فاز ۱ هیچ فرکانس یا جدول کوک غیرمستند تولید نمی‌شود."
+  },
+  "alternativeTuningProfiles": [
+    {
+      "tuningProfileId": "pending_dastgah_template_1",
+      "nameFa": "قالب کوک جایگزین (در انتظار تأیید کارشناسی)",
+      "dastgahOrSystemFa": "ساختار آماده برای ثبت کوک‌های دستگاهی",
+      "adjustmentsSummaryFa": "تغییرات خرک‌ها و ربع‌پرده‌ها پس از تأیید کارشناس موسیقی در این ساختار قرار می‌گیرد.",
+      "validationStatus": "PENDING_EXPERT_VALIDATION"
+    }
+  ],
+  "calibrationMetadata": {
+    "recommendedMicDistanceCm": 45,
+    "expectedDecayProfileFa": "طنین سیم فلزی سنتور؛ آستانه تشخیص حمله (Onset) در فاز ۲ کالیبره می‌شود.",
+    "noiseFloorNoteFa": "محیط آرام بدون نویز پس‌زمینه برای کالیبراسیون آینده توصیه می‌شود.",
+    "validationStatus": "PENDING_EXPERT_VALIDATION"
+  }
+}

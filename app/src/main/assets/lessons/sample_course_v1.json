@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentVersion": "1.0.0-sample",
+  "validationStatus": "PENDING_EXPERT_VALIDATION",
+  "noticeFa": "این فایل صرفاً نمونه کوچک معماری برای فاز ۱ است و یک برنامه آموزشی کامل یا تأییدشده توسط کارشناس سنتور محسوب نمی‌شود.",
+  "courses": [
+    {
+      "courseId": "course_santur_foundation_sample",
+      "titleFa": "آشنایی پایه با سنتور (نمونه معماری فاز ۱)",
+      "subtitleFa": "نمونه محتوای داده‌محور برای نمایش قرارداد آموزشی، جدا از کد برنامه",
+      "targetInstrumentFamily": "santur",
+      "supportedTracks": ["CHILD", "ADULT"],
+      "validationStatus": "PENDING_EXPERT_VALIDATION",
+      "levels": [
+        {
+          "levelId": "level_child_discovery_sample",
+          "orderIndex": 1,
+          "track": "CHILD",
+          "titleFa": "سطح ۱ کودک: دوست شدن با سنتور",
+          "descriptionFa": "آشنایی ساده و دوستانه با بخش‌های ظاهری سنتور (محتوای نمونه فاز ۱)",
+          "lessons": [
+            {
+              "lessonId": "lesson_child_sample_1",
+              "courseId": "course_santur_foundation_sample",
+              "levelId": "level_child_discovery_sample",
+              "track": "CHILD",
+              "orderIndex": 1,
+              "titleFa": "درس نمونه ۱: سلام به سنتور و خرک‌ها",
+              "summaryFa": "در این درس نمونه، جای سیم‌های زرد و سفید را با نگاه کردن می‌شناسیم.",
+              "estimatedMinutes": 5,
+              "validationStatus": "PENDING_EXPERT_VALIDATION",
+              "isArchitectureSample": true,
+              "prerequisites": [],
+              "learningObjectives": [
+                "شناخت نمای کلی جعبه چوبی سنتور به زبان ساده",
+                "تشخیص تفاوت ظاهری سمت راست (سیم‌های زرد) و سمت چپ (سیم‌های سفید)",
+                "آشنایی با مفهوم خرک بدون ورود به کوک تخصصی"
+              ],
+              "explanation": {
+                "summaryFa": "سنتور یک ساز چوبی خوش‌صداست که سیم‌هایش روی پایه‌های کوچکی به نام «خرک» قرار گرفته‌اند.",
+                "childFriendlyNoteFa": "مثل یک نردبان موسیقی! سمت راست سیم‌های زرد قرار دارند و سمت چپ سیم‌های سفید. فعلاً فقط با چشم جای آن‌ها را پیدا می‌کنیم.",
+                "adultTechnicalNoteFa": "این درس برای مسیر کودک طراحی شده و فاقد اصطلاحات تئوری پیشرفته است.",
+                "validationStatus": "PENDING_EXPERT_VALIDATION",
+                "sections": [
+                  {
+                    "sectionId": "sec_c1_1",
+                    "headingFa": "دو ردیف خرک",
+                    "bodyFa": "روی سنتور دو ردیف پایه کوچک چوبی می‌بینیم که به آن‌ها خرک می‌گوییم. تعداد خرک‌ها از پروفایل ساز خوانده می‌شود."
+                  },
+                  {
+                    "sectionId": "sec_c1_2",
+                    "headingFa": "آماده برای فاز بعدی",
+                    "bodyFa": "در فاز بعدی، برنامه با گوش دادن به صدای ساز از طریق میکروفون به تو کمک می‌کند."
+                  }
+                ]
+              },
+              "demonstration": {
+                "demonstrationId": "demo_child_1",
+                "mode": "VISUAL_CONCEPT_PLACEHOLDER",
+                "descriptionFa": "نمایش تعاملی و پخش نمونه صوتی در فاز ۲ اضافه می‌شود.",
+                "symbolicCueIds": ["CUE_RIGHT_LOW", "CUE_LEFT_MID"],
+                "status": "PHASE_1_PLACEHOLDER"
+              },
+              "practiceActivities": [
+                {
+                  "activityId": "act_child_1_explore",
+                  "titleFa": "پیدا کردن خرک اول روی نقشه ساز",
+                  "activityType": "VISUAL_EXPLORATION_PLACEHOLDER",
+                  "instructionFa": "به صفحه چیدمان سنتور برو و خرک اول سمت راست و سمت چپ را لمس کن.",
+                  "targetSlotReferences": ["R1_ZARD", "L1_SEFID"],
+                  "targetTempoBpm": null,
+                  "status": "PHASE_1_PLACEHOLDER"
+                }
+              ],
+              "assessmentDefinition": {
+                "assessmentId": "assess_child_sample_1",
+                "mode": "AUDIO_EVALUATION_DEFERRED",
+                "requiredAccuracyPercent": 70,
+                "maxTimingToleranceMs": 350,
+                "evaluationStatus": "NOT_IMPLEMENTED_PHASE_1",
+                "expectedCues": [
+                  {
+                    "cueId": "cue_c1_1",
+                    "slotReference": "R1_ZARD",
+                    "expectedTimeMs": 1000,
+                    "durationMs": 500,
+                    "labelFa": "نشانه نمونه سمت راست (در انتظار تأیید کارشناسی)"
+                  }
+                ]
+              },
+              "completionCriteria": {
+                "minPracticeAttempts": 1,
+                "requireExplanationRead": true,
+                "requireAssessmentPass": false
+              },
+              "feedbackMessages": {
+                "onStartFa": "آفرین که شروع کردی! بیا با هم بخش‌های سنتور را ببینیم.",
+                "onEncouragementFa": "عالی پیش می‌روی! هر وقت آماده بودی بخش بعدی را ببین.",
+                "onNeedsPracticeFa": "اشکالی ندارد، دوباره با آرامش به نقشه ساز نگاه کن.",
+                "onCompleteFa": "آفرین! مطالعه این درس نمونه با موفقیت ثبت شد."
+              }
+            }
+          ]
+        },
+        {
+          "levelId": "level_adult_structure_sample",
+          "orderIndex": 1,
+          "track": "ADULT",
+          "titleFa": "سطح ۱ بزرگسال: معماری فیزیکی و نواحی صدا در سنتور",
+          "descriptionFa": "بررسی ساختاری خرک‌ها، گروه‌های سیمی و نواحی اجرایی (نمونه معماری فاز ۱)",
+          "lessons": [
+            {
+              "lessonId": "lesson_adult_sample_1",
+              "courseId": "course_santur_foundation_sample",
+              "levelId": "level_adult_structure_sample",
+              "track": "ADULT",
+              "orderIndex": 1,
+              "titleFa": "درس نمونه ۱: ساختار خرک‌ها و سه ناحیه اجرایی سنتور",
+              "summaryFa": "آشنایی با تقسیم‌بندی نواحی زرد، سفید و پشت‌خرک بدون اتکا به چیدمان ثابت در موتور آموزش.",
+              "estimatedMinutes": 8,
+              "validationStatus": "PENDING_EXPERT_VALIDATION",
+              "isArchitectureSample": true,
+              "prerequisites": [],
+              "learningObjectives": [
+                "درک سازمان‌دهی گروه‌های سیمی در سمت راست و چپ سنتور",
+                "تشخیص سه ناحیه اجرایی (زرد، سفید و پشت‌خرک) بر اساس پروفایل فعال ساز",
+                "آشنایی با وضعیت داده‌های کوک و نگاشت نت (در انتظار تأیید کارشناسی)"
+              ],
+              "explanation": {
+                "summaryFa": "ساختار آکوستیکی سنتور ایرانی بر پایه تقارن هندسی خرک‌ها در دو ردیف راست و چپ و تقسیم طول سیم شکل گرفته است.",
+                "childFriendlyNoteFa": "این درس شامل جزئیات تحلیلی ویژه مسیر بزرگسال است.",
+                "adultTechnicalNoteFa": "موتور آموزش این درس را از JSON نسخه‌بندی‌شده می‌خواند و هیچ وابستگی سخت‌کدشده‌ای به مدل ۹ خرک ندارد؛ بنابراین در آینده با پروفایل‌های ۱۱ و ۱۲ خرک نیز سازگار است.",
+                "validationStatus": "PENDING_EXPERT_VALIDATION",
+                "sections": [
+                  {
+                    "sectionId": "sec_a1_1",
+                    "headingFa": "گروه‌های سیمی و خرک‌ها",
+                    "bodyFa": "هر خرک زیر یک دسته سیم قرار می‌گیرد. مشخصات تعداد خرک‌ها و تعداد سیم در هر دسته به‌صورت داده‌محور از پروفایل ساز بارگذاری می‌شود."
+                  },
+                  {
+                    "sectionId": "sec_a1_2",
+                    "headingFa": "مرز اعتبارسنجی محتوای موسیقی",
+                    "bodyFa": "در فاز ۱ هیچ جدول کوک یا فرکانس تأییدنشده‌ای به‌عنوان مرجع قطعی ارائه نمی‌شود و تمامی نگاشت‌های نت با وضعیت «در انتظار تأیید کارشناسی» مشخص شده‌اند."
+                  }
+                ]
+              },
+              "demonstration": {
+                "demonstrationId": "demo_adult_1",
+                "mode": "STRUCTURAL_DIAGRAM_PLACEHOLDER",
+                "descriptionFa": "دموی صوتی و همگام‌سازی نمایش مضراب در فاز ۲ پیاده‌سازی خواهد شد.",
+                "symbolicCueIds": ["CUE_ZARD_BASE", "CUE_SEFID_BASE", "CUE_POSHT_BASE"],
+                "status": "PHASE_1_PLACEHOLDER"
+              },
+              "practiceActivities": [
+                {
+                  "activityId": "act_adult_1_inspect",
+                  "titleFa": "بررسی هندسی پروفایل ساز در صفحه چیدمان",
+                  "activityType": "STRUCTURAL_INSPECTION_PLACEHOLDER",
+                  "instructionFa": "در صفحه چیدمان سنتور، گروه‌های سیمی راست و چپ را بررسی کرده و وضعیت کالیبراسیون و کوک را مشاهده کنید.",
+                  "targetSlotReferences": ["R1_ZARD", "L1_SEFID", "L1_POSHT"],
+                  "targetTempoBpm": 60,
+                  "status": "PHASE_1_PLACEHOLDER"
+                }
+              ],
+              "assessmentDefinition": {
+                "assessmentId": "assess_adult_sample_1",
+                "mode": "AUDIO_EVALUATION_DEFERRED",
+                "requiredAccuracyPercent": 80,
+                "maxTimingToleranceMs": 200,
+                "evaluationStatus": "NOT_IMPLEMENTED_PHASE_1",
+                "expectedCues": [
+                  {
+                    "cueId": "cue_a1_1",
+                    "slotReference": "R1_ZARD",
+                    "expectedTimeMs": 1000,
+                    "durationMs": 500,
+                    "labelFa": "نشانه ساختاری ناحیه زرد (ارزیابی صوتی در فاز ۲)"
+                  },
+                  {
+                    "cueId": "cue_a1_2",
+                    "slotReference": "L1_SEFID",
+                    "expectedTimeMs": 2000,
+                    "durationMs": 500,
+                    "labelFa": "نشانه ساختاری ناحیه سفید (ارزیابی صوتی در فاز ۲)"
+                  }
+                ]
+              },
+              "completionCriteria": {
+                "minPracticeAttempts": 1,
+                "requireExplanationRead": true,
+                "requireAssessmentPass": false
+              },
+              "feedbackMessages": {
+                "onStartFa": "جلسه مطالعه ساختاری آماده است. پیش‌نیازها و اهداف درس را مرور کنید.",
+                "onEncouragementFa": "مرور بخش‌های ساختاری به‌خوبی در حال انجام است.",
+                "onNeedsPracticeFa": "پیشنهاد می‌شود پیش از ثبت تکمیل، چیدمان نواحی صدا را مجدداً بررسی کنید.",
+                "onCompleteFa": "مطالعه این درس نمونه در سوابق یادگیری شما ذخیره شد."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

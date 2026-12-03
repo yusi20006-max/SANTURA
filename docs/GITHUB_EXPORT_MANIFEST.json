@@ -1,0 +1,62 @@
+{
+  "source_archive": "santur-academy-dec-3-2026-7-19-44-am.zip",
+  "prepared_utc_date": "2026-12-03",
+  "included_file_count": 178,
+  "excluded": [
+    {
+      "path": "metadata.json",
+      "size_bytes": 505,
+      "reason": "AI Studio export metadata, not app source"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795756475433_f3834b4b.jpg",
+      "size_bytes": 394691,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795756476016_9475dded.jpg",
+      "size_bytes": 1016205,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795756476460_55d26c97.jpg",
+      "size_bytes": 709694,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795756476890_6a1def91.jpg",
+      "size_bytes": 825762,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795793844370_a5dfd0d4.jpg",
+      "size_bytes": 394691,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795793845358_bfb655b6.jpg",
+      "size_bytes": 1016205,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795793854773_1f1d2ca5.jpg",
+      "size_bytes": 709694,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/c9b3fe69-e074-4ec4-941c-7c2695ce79b3/.tempmediaStorage/media_1795793855891_2e4a0b8e.jpg",
+      "size_bytes": 825762,
+      "reason": "Google AI Studio temporary artifacts"
+    },
+    {
+      "path": "public/assets/aistudio/santur-kamkar_457a4aad.pdf",
+      "size_bytes": 70533214,
+      "reason": "copyright/reference PDF excluded from public repository"
+    },
+    {
+      "path": "firebase-applet-config.json",
+      "size_bytes": 472,
+      "reason": "Firebase project configuration excluded from public repository"
+    }
+  ]
+}

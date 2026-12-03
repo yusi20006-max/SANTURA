@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">آکادمی سنتورا</string>
+    <string name="app_tagline">آکادمی هوشمند آموزش سنتور</string>
+    <string name="phase1_badge">فاز ۱ • پایه معماری</string>
+    <string name="placeholder_status_badge">قابلیت پیش‌نمایش (ناتمام)</string>
+    <string name="pending_expert_validation_badge">در انتظار تأیید کارشناسی موسیقی</string>
+    <string name="sample_demo_badge">نمونه معماری</string>
+    <string name="nav_back_description">بازگشت به صفحه قبل</string>
+    <string name="nav_dashboard">پیشخوان</string>
+    <string name="nav_learning_path">مسیر یادگیری</string>
+    <string name="nav_santur_layout">چیدمان سنتور</string>
+    <string name="nav_progress">پیشرفت</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="screen_welcome_title">خوش آمدید به آکادمی سنتورا</string>
+    <string name="screen_learner_type_title">انتخاب مسیر یادگیری</string>
+    <string name="screen_profile_creation_title">ساخت نمایه هنرجو</string>
+    <string name="screen_dashboard_title">پیشخوان اصلی</string>
+    <string name="screen_learning_path_title">مسیر یادگیری</string>
+    <string name="screen_lesson_overview_title">نمای کلی درس</string>
+    <string name="screen_lesson_activity_title">فعالیت درس (پیش‌نمایش)</string>
+    <string name="screen_santur_layout_title">چیدمان ساز سنتور</string>
+    <string name="screen_mic_setup_title">تنظیم و کالیبراسیون میکروفون</string>
+    <string name="screen_practice_title">تمرین (پیش‌نمایش)</string>
+    <string name="screen_progress_title">پیشرفت یادگیری</string>
+    <string name="screen_parent_dashboard_title">داشبورد والدین (پیش‌نمایش)</string>
+    <string name="screen_settings_title">تنظیمات</string>
+    <string name="track_child_label">مسیر کودک</string>
+    <string name="track_adult_label">مسیر بزرگسال</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Android 13+ monochrome themed adaptive icon layer strictly within 66dp safe zone (21..87) -->
+    <!-- Outer Santur trapezoid frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,42 L74,42 L84,74 L24,74 Z"
+        android:strokeWidth="3.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Horizontal string courses -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31.5,50 L76.5,50 M29,58 L79,58 M26.5,66 L81.5,66"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Left and right kharak (bridge) columns -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43,46 L39,70 M65,46 L69,70"
+        android:strokeWidth="3.0"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Crossed Santur mezrabs (mallets) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43,29 L64,67 M65,29 L44,67"
+        android:strokeWidth="3.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Mallet heads -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M43,29 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M65,29 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+</vector>

@@ -1,11 +1,30 @@
-<div align="center">
+# آکادمی سنتورا | SANTURA Academy
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+اپلیکیشن بومی اندروید برای آموزش سنتور، با مسیرهای یادگیری کودک و بزرگسال، محتوای آموزشی محلی، تمرین، ذخیره‌سازی محلی و ابزارهای تحلیل صوت.
 
-  <h1>Built with AI Studio</h2>
+## مشخصات پروژه
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Android application ID: `com.santura.academy`
+- Kotlin, Jetpack Compose, Material 3
+- Room و Kotlin Coroutines
+- آزمون‌های JUnit و Robolectric
+- معماری Offline-first؛ مجوز میکروفون `RECORD_AUDIO`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## وضعیت این Snapshot
 
-</div>
+این مخزن از آرشیو پروژه‌ای که در ۳ دسامبر ۲۰۲۶ دریافت شده، آماده شده است. مستندات فازهای 3-G تا 3-J در `docs/` قرار دارند.
+
+**توجه:** فایل‌های Gradle موجود در Snapshot هنوز `versionCode = 1` و `versionName = 1.0.0-phase1` را تعریف می‌کنند، در حالی که گزارش فاز 3-J نسخه 3.0.0 را اعلام کرده است. پیش از انتشار APK باید این اختلاف بررسی و رفع شود.
+
+همچنین فونت‌های فعلی در `app/src/main/res/font/` شامل Lalezar و Vazirmatn هستند؛ این وضعیت با الزام طراحی ثبت‌شده برای استفاده انحصاری از Dastkhat یکسان نیست و نیازمند اصلاح/تأیید است.
+
+## اعتبارسنجی
+
+مستندات QA موجود در `docs/PHASE_3J_FINAL_QA.md` گزارش تست‌های خودکار و محدودیت‌های تست دستگاه را ثبت می‌کنند. این آرشیو به‌تنهایی اجرای مجدد Build یا تست روی دستگاه فیزیکی را اثبات نمی‌کند.
+
+## حریم خصوصی و انتشار
+
+- فایل‌های محلی و کلیدهای امضا نباید وارد Git شوند.
+- تنظیمات Firebase و کلیدهای پیکربندی خصوصی از این نسخه عمومی کنار گذاشته شده‌اند.
+- PDF مرجع آموزشی و داده‌های موقت Google AI Studio عمداً در مخزن قرار نگرفته‌اند.
+- نگاشت کوک و نت‌های سنتور تا زمان تأیید متخصص باید `PENDING_EXPERT_VALIDATION` تلقی شوند.
