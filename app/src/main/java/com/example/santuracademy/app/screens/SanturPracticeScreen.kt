@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -72,7 +73,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -762,6 +765,7 @@ private fun PracticeHorizontalBoardCard(
                     .testTag("santur_practice_horizontal_board")
                     .semantics {
                         contentDescription = "نمای افقی و تخت ساز سنتور ایرانی برای لمس مستقیم و انتخاب جایگاه خرک‌ها و گروه‌های سیمی"
+                        role = Role.Image
                     }
             )
 
@@ -872,6 +876,8 @@ private fun PracticeStringGroupSelectorCard(
                     val isTarget = group.groupId in highlightedGroupIds
                     Surface(
                         modifier = Modifier
+                            .widthIn(min = 48.dp)
+                            .heightIn(min = 48.dp)
                             .minimumInteractiveComponentSize()
                             .testTag("practice_group_chip_${group.groupId}")
                             .clickable { onSelectStringGroup(group.groupId) },
@@ -1276,6 +1282,8 @@ private fun FlatStudioFilterChip(
 ) {
     Surface(
         modifier = Modifier
+            .widthIn(min = 48.dp)
+            .heightIn(min = 48.dp)
             .minimumInteractiveComponentSize()
             .testTag(testTag)
             .clickable(onClick = onClick),

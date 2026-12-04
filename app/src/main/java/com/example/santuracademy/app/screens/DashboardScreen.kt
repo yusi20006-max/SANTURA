@@ -925,17 +925,22 @@ private fun DashboardOverallProgressCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("dashboard_progress_fraction_text")
                 )
-                Text(
-                    text = "مشاهده مسیر",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
+                Box(
                     modifier = Modifier
-                        .minimumInteractiveComponentSize()
+                        .widthIn(min = 48.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("dashboard_view_path_link")
-                        .clickable(onClick = onOpenLearningPath)
-                        .padding(horizontal = 6.dp, vertical = 4.dp)
-                )
+                        .clickable(onClick = onOpenLearningPath),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "مشاهده مسیر",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
+                    )
+                }
             }
             if (totalChaptersCount > 0 || totalRepetitionsCount > 0) {
                 Row(
@@ -992,6 +997,7 @@ private fun UpcomingUnlockedLessonsCard(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .minimumInteractiveComponentSize()
                         .testTag("dashboard_upcoming_lesson_${item.lesson.lessonId}")
                         .clickable { onOpenLessonOverview(item.lesson.lessonId) }
@@ -1055,6 +1061,7 @@ private fun RecentlyCompletedLessonsCard(
                     color = SanturColors.SuccessJadeBg.copy(alpha = 0.6f),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .minimumInteractiveComponentSize()
                         .clickable { onOpenLessonOverview(item.lesson.lessonId) }
                 ) {
