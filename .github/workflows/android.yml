@@ -52,6 +52,17 @@ jobs:
       - name: Run unit tests, debug build, and lint
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 
+      - name: Upload unit test results and report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report-${{ github.run_number }}
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Prepare debug APK artifact and provenance
         id: artifact_metadata
         shell: bash
