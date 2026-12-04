@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -875,6 +876,8 @@ private fun PracticeStringGroupSelectorCard(
                     val isTarget = group.groupId in highlightedGroupIds
                     Surface(
                         modifier = Modifier
+                            .widthIn(min = 48.dp)
+                            .heightIn(min = 48.dp)
                             .minimumInteractiveComponentSize()
                             .testTag("practice_group_chip_${group.groupId}")
                             .clickable { onSelectStringGroup(group.groupId) },
@@ -1279,6 +1282,8 @@ private fun FlatStudioFilterChip(
 ) {
     Surface(
         modifier = Modifier
+            .widthIn(min = 48.dp)
+            .heightIn(min = 48.dp)
             .minimumInteractiveComponentSize()
             .testTag(testTag)
             .clickable(onClick = onClick),

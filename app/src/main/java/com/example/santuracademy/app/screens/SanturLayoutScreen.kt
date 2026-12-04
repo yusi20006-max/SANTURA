@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -239,6 +240,8 @@ fun SanturInstrumentLayoutScreen(
                             val isSelected = group.groupId == selectedGroup?.groupId
                             Surface(
                                 modifier = Modifier
+                                    .widthIn(min = 48.dp)
+                                    .heightIn(min = 48.dp)
                                     .minimumInteractiveComponentSize()
                                     .testTag("kharak_chip_${group.groupId}")
                                     .clickable { selectedGroupId = group.groupId },

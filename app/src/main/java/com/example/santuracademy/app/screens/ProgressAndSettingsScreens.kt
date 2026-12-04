@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -316,6 +317,7 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .minimumInteractiveComponentSize()
                         .testTag("settings_learner_row_${learner.learnerId}")
                         .clickable { onSwitchLearner(learner.learnerId) },
@@ -475,6 +477,7 @@ fun SettingsScreen(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .minimumInteractiveComponentSize()
                         .testTag("settings_instrument_picker_row_${instrument.profileId}")
                         .clickable { onUpdateInstrument(instrument.profileId) },

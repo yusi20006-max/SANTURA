@@ -200,15 +200,27 @@ class Phase4DUiAuditRegressionTest {
 
     @Test
     fun `every clickable control enforces a 48dp minimum touch target`() {
-        val explicitGuards = listOf(
-            "minimumInteractiveComponentSize",
+        // CI measured nodes guarded only by minimumInteractiveComponentSize() at 34dp/33dp:
+        // that modifier coerces its own reported size upward but passes the original constraints
+        // down, so the tagged/clickable node itself keeps the content size. Only constraint
+        // propagation (widthIn/heightIn before testTag/clickable) guarantees the real target.
+        val heightFloors = listOf(
             "heightIn(min = 48",
             "heightIn(minHeight = 48",
-            "defaultMinSize",
             "height(48.dp)",
-            "size(48.dp)"
+            "size(48.dp)",
+            "defaultMinSize"
         )
-        val dimensionGuard = Regex("""\b(?:height|size)\((\d+(?:\.\d+)?)\.dp\)""")
+        val widthFloors = listOf(
+            "widthIn(min = 48",
+            "widthIn(minWidth = 48",
+            "width(48.dp)",
+            "size(48.dp)",
+            "fillMaxWidth()",
+            "weight(",
+            "defaultMinSize"
+        )
+        val dimensionGuard = Regex("""\b(height|width|size)\((\d+(?:\.\d+)?)\.dp\)""")
         val violationsFound = mutableListOf<String>()
 
         mainSources.forEach { file ->
@@ -218,10 +230,20 @@ class Phase4DUiAuditRegressionTest {
                 if (line.trimStart().startsWith("import")) return@forEachIndexed
 
                 val chain = modifierChain(lines, index)
-                val guarded = explicitGuards.any { chain.contains(it) } ||
-                    dimensionGuard.findAll(chain).any { it.groupValues[1].toDouble() >= 48.0 }
-                if (!guarded) {
-                    violationsFound += "${relative(file)}:${index + 1}\n" +
+                val explicitDimensions = dimensionGuard.findAll(chain)
+                    .filter { it.groupValues[2].toDouble() >= 48.0 }
+                    .map { it.groupValues[1] }
+                    .toList()
+                val hasHeightFloor = heightFloors.any { chain.contains(it) } ||
+                    explicitDimensions.any { it == "height" || it == "size" }
+                val hasWidthFloor = widthFloors.any { chain.contains(it) } ||
+                    explicitDimensions.any { it == "width" || it == "size" }
+                if (!hasHeightFloor || !hasWidthFloor) {
+                    val missing = listOfNotNull(
+                        "height".takeUnless { hasHeightFloor },
+                        "width".takeUnless { hasWidthFloor }
+                    ).joinToString(" and ")
+                    violationsFound += "${relative(file)}:${index + 1} (missing $missing floor)\n" +
                         chain.trimEnd().lines().joinToString("\n") { "      $it" }
                 }
             }
@@ -229,8 +251,9 @@ class Phase4DUiAuditRegressionTest {
 
         assertTrue(
             violations(
-                "Every .clickable must enforce a >=48dp touch target " +
-                    "(minimumInteractiveComponentSize(), heightIn(min = 48.dp), height(48.dp) or size(48.dp)):",
+                "Every .clickable must propagate >=48dp minimum constraints in BOTH dimensions " +
+                    "(widthIn(min = 48.dp)/heightIn(min = 48.dp) before testTag/clickable, " +
+                    "or height/width/size(48.dp), fillMaxWidth(), weight(), defaultMinSize):",
                 violationsFound
             ),
             violationsFound.isEmpty()

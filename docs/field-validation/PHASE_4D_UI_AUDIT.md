@@ -62,7 +62,7 @@ palette, flat horizontal santur) is preserved; only audited defects were correct
 
 | ID | Area | Severity | Location | Reproduction | Disposition |
 |----|------|----------|----------|--------------|-------------|
-| F-01 | Touch target | Medium | `SanturLayoutScreen.kt:242` kharak chip, `DeveloperAudioDiagnosticsCard.kt:166` expand row, `ProgressAndSettingsScreens.kt:478` instrument picker row | Each is `.clickable` with no size floor; the kharak chip measured ≈40dp (12dp/10dp padding + 12sp label) | **Fixed** — `minimumInteractiveComponentSize()` added to all three; enforced repo-wide by the static 48dp gate |
+| F-01 | Touch target | Medium | `SanturLayoutScreen.kt:242` kharak chip, `DeveloperAudioDiagnosticsCard.kt:166` expand row, `ProgressAndSettingsScreens.kt:478` instrument picker row | Each is `.clickable` with no size floor; the kharak chip measured ≈40dp (12dp/10dp padding + 12sp label) | **Fixed** — first attempt used `minimumInteractiveComponentSize()`, but CI measured the tagged nodes at 34dp/33dp: that modifier only coerces its *reported* size upward and passes the original constraints down, so the clickable node itself keeps the content size. Corrected fix: explicit constraint propagation (`widthIn(min = 48.dp)` / `heightIn(min = 48.dp)` placed **before** `testTag()`/`clickable()`) on every `.clickable` chain that lacked a floor (15 sites across 10 files); enforced repo-wide by the static 48dp gate, which no longer accepts `minimumInteractiveComponentSize` as sufficient |
 | F-02 | Semantics | Medium | `SanturPracticeScreen.kt:763-766` santur board | Board is tappable through `detectTapGestures` (`:1314`) but exposed no role, so a screen reader read it as unstructured text | **Fixed** — `role = Role.Image` with the existing Persian `contentDescription`; group selection remains reachable through `practice_string_group_selector` chips, which carry click actions and 48dp targets |
 | F-03 | Accessibility tests | Medium | `app/src/test` | `grep` for accessibility/semantics assertions returned zero matches before this checkpoint | **Fixed** — new `Phase4DAccessibilityAndTouchTargetRobolectricTest` plus the static audit suite |
 | F-04 | Keyboard/IME | Medium | `InstrumentProfileManagementScreen.kt:945`, `:1106` (the two text-field dialogs) | Open either dialog, focus a field: the IME could cover the confirm buttons because neither dialog handled IME insets | **Fixed** — `Modifier.imePadding()` applied before `verticalScroll(...)` so the dialog body shrinks above the keyboard |
@@ -82,8 +82,11 @@ palette, flat horizontal santur) is preserved; only audited defects were correct
   4. manifest enables RTL and the theme forces the Persian layout direction;
   5. no absolute left-to-right construct or bidi control character is used;
   6. numeric formatting never depends on the device locale;
-  7. every `.clickable` control enforces a ≥48dp touch target (walks each modifier chain and prints
-     the offending file, line and chain).
+  7. every `.clickable` control propagates ≥48dp minimum constraints in **both** dimensions
+     (requires `widthIn(min = 48.dp)`/`heightIn(min = 48.dp)` (or an equivalent explicit size /
+     `fillMaxWidth()`/`weight()` floor) in the modifier chain; `minimumInteractiveComponentSize()`
+     alone is rejected because CI proved it does not resize the clickable node) and prints
+     the offending file, line and chain.
 - `app/Phase4DAccessibilityAndTouchTargetRobolectricTest` (2 tests, Robolectric/Compose — verified in
   CI):
   1. instrument-layout kharak chips expose a click action and a ≥48dp measured touch target;

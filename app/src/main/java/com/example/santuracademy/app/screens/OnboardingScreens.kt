@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -191,6 +192,7 @@ fun WelcomeScreen(
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .heightIn(min = 48.dp)
                                 .minimumInteractiveComponentSize()
                                 .testTag("welcome_existing_learner_${learner.learnerId}")
                                 .clickable { onContinueWithLearner(learner.learnerId) },
@@ -572,6 +574,7 @@ fun LearnerProfileCreationScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .heightIn(min = 48.dp)
                             .minimumInteractiveComponentSize()
                             .testTag("instrument_option_${instrument.profileId}")
                             .clickable { selectedInstrumentId = instrument.profileId },
