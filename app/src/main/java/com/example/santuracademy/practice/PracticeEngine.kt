@@ -13,6 +13,7 @@ import com.example.santuracademy.instrument.profile.ExpertValidationStatus
 import com.example.santuracademy.instrument.profile.InstrumentProfile
 import com.example.santuracademy.instrument.profile.InstrumentProfileCategory
 import com.example.santuracademy.lesson.content.LessonDefinition
+import com.example.santuracademy.progress.InstrumentSnapshotRecord
 import com.example.santuracademy.progress.ProgressEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -1023,13 +1024,19 @@ class PracticeSessionController(
 interface PracticeEngine {
     fun getReadinessReport(): PracticeReadinessReport
     fun checkLessonCompatibility(lesson: LessonDefinition): AssessmentResult?
-    suspend fun logPlaceholderSession(learnerId: String, lessonId: String?, durationSeconds: Int)
+    suspend fun logPlaceholderSession(
+        learnerId: String,
+        lessonId: String?,
+        durationSeconds: Int,
+        instrumentSnapshot: PracticeInstrumentSnapshot? = null
+    )
     suspend fun logGuidedPracticeSession(
         learnerId: String,
         lessonId: String?,
         durationSeconds: Int,
         repetitionCount: Int,
-        summaryFa: String
+        summaryFa: String,
+        instrumentSnapshot: PracticeInstrumentSnapshot? = null
     )
 }
 
@@ -1063,13 +1070,15 @@ class Phase1PracticeEngine(
     override suspend fun logPlaceholderSession(
         learnerId: String,
         lessonId: String?,
-        durationSeconds: Int
+        durationSeconds: Int,
+        instrumentSnapshot: PracticeInstrumentSnapshot?
     ) {
         progressEngine.recordPlaceholderPracticeVisit(
             learnerId = learnerId,
             lessonId = lessonId,
             durationSeconds = durationSeconds,
-            noteFa = "نشست پیش‌نمایش صفحه تمرین (بدون ارزیابی صوتی)"
+            noteFa = "نشست پیش‌نمایش صفحه تمرین (بدون ارزیابی صوتی)",
+            instrumentSnapshot = instrumentSnapshot?.toSnapshotRecord()
         )
     }
 
@@ -1078,14 +1087,31 @@ class Phase1PracticeEngine(
         lessonId: String?,
         durationSeconds: Int,
         repetitionCount: Int,
-        summaryFa: String
+        summaryFa: String,
+        instrumentSnapshot: PracticeInstrumentSnapshot?
     ) {
         progressEngine.recordGuidedPracticeSession(
             learnerId = learnerId,
             lessonId = lessonId,
             durationSeconds = durationSeconds,
             repetitionCount = repetitionCount,
-            summaryFa = summaryFa
+            summaryFa = summaryFa,
+            instrumentSnapshot = instrumentSnapshot?.toSnapshotRecord()
         )
     }
+
+    /**
+     * Copies the session-pinned snapshot into the instrument-agnostic persistence record.
+     * Values are copied by value at save time, so a later profile edit or deletion can never
+     * rewrite what this session recorded.
+     */
+    private fun PracticeInstrumentSnapshot.toSnapshotRecord(): InstrumentSnapshotRecord =
+        InstrumentSnapshotRecord(
+            profileId = profileId,
+            profileNameFa = profileNameFa,
+            profileVersion = profileVersion,
+            category = category.name,
+            validationStatus = validationStatus.name,
+            schemaVersion = InstrumentSnapshotRecord.SCHEMA_VERSION_V1
+        )
 }

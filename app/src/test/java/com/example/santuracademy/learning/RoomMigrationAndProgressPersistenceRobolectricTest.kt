@@ -119,11 +119,12 @@ class RoomMigrationAndProgressPersistenceRobolectricTest {
         )
         sqlite.close()
 
-        // 2. Open with Room v3 using explicit MIGRATION_1_2 + MIGRATION_2_3 (no destructive migration!)
+        // 2. Open with the current schema using the explicit migration chain (no destructive migration!)
         val migratedDb = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
             .addMigrations(
                 SanturAcademyDatabase.MIGRATION_1_2,
-                SanturAcademyDatabase.MIGRATION_2_3
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
             )
             .allowMainThreadQueries()
             .build()
@@ -185,7 +186,8 @@ class RoomMigrationAndProgressPersistenceRobolectricTest {
         val db1 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
             .addMigrations(
                 SanturAcademyDatabase.MIGRATION_1_2,
-                SanturAcademyDatabase.MIGRATION_2_3
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
             )
             .allowMainThreadQueries()
             .build()
@@ -225,7 +227,8 @@ class RoomMigrationAndProgressPersistenceRobolectricTest {
         val db2 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
             .addMigrations(
                 SanturAcademyDatabase.MIGRATION_1_2,
-                SanturAcademyDatabase.MIGRATION_2_3
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
             )
             .allowMainThreadQueries()
             .build()
@@ -345,7 +348,8 @@ class RoomMigrationAndProgressPersistenceRobolectricTest {
         val db1 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
             .addMigrations(
                 SanturAcademyDatabase.MIGRATION_1_2,
-                SanturAcademyDatabase.MIGRATION_2_3
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
             )
             .allowMainThreadQueries()
             .build()
@@ -385,7 +389,8 @@ class RoomMigrationAndProgressPersistenceRobolectricTest {
         val db2 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
             .addMigrations(
                 SanturAcademyDatabase.MIGRATION_1_2,
-                SanturAcademyDatabase.MIGRATION_2_3
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
             )
             .allowMainThreadQueries()
             .build()

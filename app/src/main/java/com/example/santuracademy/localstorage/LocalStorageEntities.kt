@@ -77,7 +77,19 @@ data class PracticeSessionEntity(
     val isPlaceholderSession: Boolean,
     val summaryFa: String,
     @ColumnInfo(defaultValue = "0")
-    val repetitionCount: Int = 0
+    val repetitionCount: Int = 0,
+    /**
+     * Phase 4-C: immutable instrument profile snapshot pinned when the session started.
+     * All columns stay NULL (with [instrumentProfileSnapshotSchemaVersion] == 0) for rows written
+     * before schema v4, which is the explicit "snapshot unknown" marker for legacy sessions.
+     */
+    val instrumentProfileId: String? = null,
+    val instrumentProfileNameFa: String? = null,
+    val instrumentProfileVersion: Int? = null,
+    val instrumentProfileCategory: String? = null,
+    val instrumentProfileValidationStatus: String? = null,
+    @ColumnInfo(defaultValue = "0")
+    val instrumentProfileSnapshotSchemaVersion: Int = 0
 )
 
 @Entity(

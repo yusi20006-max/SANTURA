@@ -27,7 +27,11 @@ class Phase4CDatabaseLifecycleRegressionTest {
         val dbName = "phase4c_lifecycle_${System.nanoTime()}.db"
 
         val db1 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
-            .addMigrations(SanturAcademyDatabase.MIGRATION_1_2, SanturAcademyDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SanturAcademyDatabase.MIGRATION_1_2,
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
+            )
             .allowMainThreadQueries()
             .build()
 
@@ -88,7 +92,11 @@ class Phase4CDatabaseLifecycleRegressionTest {
 
         // Reopening the same file-backed database simulates process death/recreation.
         val db2 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
-            .addMigrations(SanturAcademyDatabase.MIGRATION_1_2, SanturAcademyDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SanturAcademyDatabase.MIGRATION_1_2,
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
+            )
             .allowMainThreadQueries()
             .build()
 
