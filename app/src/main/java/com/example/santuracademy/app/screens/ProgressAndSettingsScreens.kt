@@ -475,6 +475,8 @@ fun SettingsScreen(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .minimumInteractiveComponentSize()
+                        .testTag("settings_instrument_picker_row_${instrument.profileId}")
                         .clickable { onUpdateInstrument(instrument.profileId) },
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.surface,

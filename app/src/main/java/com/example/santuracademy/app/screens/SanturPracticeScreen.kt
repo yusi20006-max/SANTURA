@@ -72,7 +72,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -762,6 +764,7 @@ private fun PracticeHorizontalBoardCard(
                     .testTag("santur_practice_horizontal_board")
                     .semantics {
                         contentDescription = "نمای افقی و تخت ساز سنتور ایرانی برای لمس مستقیم و انتخاب جایگاه خرک‌ها و گروه‌های سیمی"
+                        role = Role.Image
                     }
             )
 
