@@ -8,6 +8,7 @@ import com.example.santuracademy.progress.HistoryEventType
 import com.example.santuracademy.progress.LearnerMilestone
 import com.example.santuracademy.progress.LearnerReflectionChoice
 import com.example.santuracademy.progress.LearningHistoryEntry
+import com.example.santuracademy.progress.InstrumentSnapshotRecord
 import com.example.santuracademy.progress.LessonCompletionRecord
 import com.example.santuracademy.progress.LessonCompletionStatus
 import com.example.santuracademy.progress.LessonExecutionState
@@ -171,7 +172,8 @@ class RoomProgressRepository(
                     durationSeconds = it.durationSeconds,
                     isPlaceholderSession = it.isPlaceholderSession,
                     summaryFa = it.summaryFa,
-                    repetitionCount = it.repetitionCount
+                    repetitionCount = it.repetitionCount,
+                    instrumentSnapshot = it.toInstrumentSnapshotRecord()
                 )
             }
         }
@@ -220,6 +222,7 @@ class RoomProgressRepository(
     }
 
     override suspend fun recordPracticeSession(session: PracticeSessionRecord) {
+        val snapshot = session.instrumentSnapshot
         dao.insertPracticeSession(
             PracticeSessionEntity(
                 sessionId = session.sessionId,
@@ -229,7 +232,14 @@ class RoomProgressRepository(
                 durationSeconds = session.durationSeconds,
                 isPlaceholderSession = session.isPlaceholderSession,
                 summaryFa = session.summaryFa,
-                repetitionCount = session.repetitionCount
+                repetitionCount = session.repetitionCount,
+                instrumentProfileId = snapshot?.profileId,
+                instrumentProfileNameFa = snapshot?.profileNameFa,
+                instrumentProfileVersion = snapshot?.profileVersion,
+                instrumentProfileCategory = snapshot?.category,
+                instrumentProfileValidationStatus = snapshot?.validationStatus,
+                instrumentProfileSnapshotSchemaVersion = snapshot?.schemaVersion
+                    ?: InstrumentSnapshotRecord.SCHEMA_VERSION_LEGACY_UNKNOWN
             )
         )
     }
@@ -304,4 +314,30 @@ class RoomProgressRepository(
         reflectionChoice = reflectionChoice?.name,
         lastUpdatedEpochMs = lastUpdatedEpochMs
     )
+
+    /**
+     * Restores the persisted instrument snapshot of a practice session.
+     *
+     * Returns `null` (the explicit "snapshot unknown" marker) for legacy rows written before
+     * schema v4 and for rows whose snapshot columns are incomplete, so a partially stored
+     * snapshot is never presented as a traceable one.
+     */
+    private fun PracticeSessionEntity.toInstrumentSnapshotRecord(): InstrumentSnapshotRecord? {
+        if (instrumentProfileSnapshotSchemaVersion < InstrumentSnapshotRecord.SCHEMA_VERSION_V1) {
+            return null
+        }
+        val profileId = instrumentProfileId ?: return null
+        val profileNameFa = instrumentProfileNameFa ?: return null
+        val profileVersion = instrumentProfileVersion ?: return null
+        val category = instrumentProfileCategory ?: return null
+        val validationStatus = instrumentProfileValidationStatus ?: return null
+        return InstrumentSnapshotRecord(
+            profileId = profileId,
+            profileNameFa = profileNameFa,
+            profileVersion = profileVersion,
+            category = category,
+            validationStatus = validationStatus,
+            schemaVersion = instrumentProfileSnapshotSchemaVersion
+        )
+    }
 }

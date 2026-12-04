@@ -1419,13 +1419,16 @@ class SanturAcademyViewModel(
             )
             container.practiceSessionController.attachCompletionSummary(summary)
 
-            // Persist strictly summarized, privacy-safe session metadata in existing Room v2 tables (zero raw audio)
+            // Persist strictly summarized, privacy-safe session metadata in existing Room tables (zero raw audio).
+            // The instrument snapshot is the one pinned when this session was configured, so editing or
+            // deleting the profile afterwards can never rewrite what this session recorded (Phase 4-C).
             container.practiceEngine.logGuidedPracticeSession(
                 learnerId = learner.learnerId,
                 lessonId = finished.linkedLessonId,
                 durationSeconds = duration,
                 repetitionCount = reps,
-                summaryFa = summary.toPersistedSummaryFa(isChild)
+                summaryFa = summary.toPersistedSummaryFa(isChild),
+                instrumentSnapshot = finished.instrumentSnapshot
             )
             val assessmentText = finished.selectedSelfAssessment?.resolvedLabelFa(isChild)
             if (!assessmentText.isNullOrBlank()) {
@@ -1522,7 +1525,8 @@ class SanturAcademyViewModel(
             container.practiceEngine.logPlaceholderSession(
                 learnerId = learner.learnerId,
                 lessonId = lessonId,
-                durationSeconds = 60
+                durationSeconds = 60,
+                instrumentSnapshot = container.practiceSessionController.uiState.value.instrumentSnapshot
             )
             _statusMessageFa.value = "یک نشست تمرینی در تاریخچه محلی ثبت شد."
         }

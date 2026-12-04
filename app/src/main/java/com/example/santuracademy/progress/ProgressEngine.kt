@@ -62,8 +62,41 @@ data class PracticeSessionRecord(
     val durationSeconds: Int,
     val isPlaceholderSession: Boolean,
     val summaryFa: String,
-    val repetitionCount: Int = 0
+    val repetitionCount: Int = 0,
+    /**
+     * Instrument profile snapshot pinned when this session started. `null` means the record has
+     * no traceable snapshot (legacy rows written before schema v4, or sessions saved without a
+     * pinned profile); see [InstrumentSnapshotRecord.SCHEMA_VERSION_LEGACY_UNKNOWN].
+     */
+    val instrumentSnapshot: InstrumentSnapshotRecord? = null
 )
+
+/**
+ * Instrument-agnostic persistence reference for the instrument profile snapshot of a practice
+ * session.
+ *
+ * The progress layer stays independent of the instrument model, kharak count, and audio engine
+ * (see the file header), so only primitive identifiers and enum names are stored. Values are
+ * copied verbatim at session save time: later edits or deletions of the instrument profile row
+ * never rewrite an already-saved practice record.
+ */
+data class InstrumentSnapshotRecord(
+    val profileId: String,
+    val profileNameFa: String,
+    val profileVersion: Int,
+    /** [com.example.santuracademy.instrument.profile.InstrumentProfileCategory] name. */
+    val category: String,
+    /** [com.example.santuracademy.instrument.profile.ExpertValidationStatus] name. */
+    val validationStatus: String,
+    val schemaVersion: Int = SCHEMA_VERSION_V1
+) {
+    companion object {
+        /** Explicit marker for sessions persisted before instrument snapshots existed. */
+        const val SCHEMA_VERSION_LEGACY_UNKNOWN = 0
+        /** Snapshot layout: profile id, name, version, category, validation status. */
+        const val SCHEMA_VERSION_V1 = 1
+    }
+}
 
 enum class HistoryEventType {
     PROFILE_CREATED,
@@ -348,6 +381,7 @@ class ProgressEngine(
         durationSeconds: Int,
         repetitionCount: Int,
         summaryFa: String,
+        instrumentSnapshot: InstrumentSnapshotRecord? = null,
         nowEpochMs: Long = System.currentTimeMillis()
     ) {
         progressRepository.recordPracticeSession(
@@ -359,7 +393,8 @@ class ProgressEngine(
                 durationSeconds = durationSeconds.coerceAtLeast(0),
                 isPlaceholderSession = false,
                 summaryFa = summaryFa,
-                repetitionCount = repetitionCount.coerceAtLeast(0)
+                repetitionCount = repetitionCount.coerceAtLeast(0),
+                instrumentSnapshot = instrumentSnapshot
             )
         )
         progressRepository.appendHistory(
@@ -469,7 +504,8 @@ class ProgressEngine(
         learnerId: String,
         lessonId: String?,
         durationSeconds: Int,
-        noteFa: String
+        noteFa: String,
+        instrumentSnapshot: InstrumentSnapshotRecord? = null
     ) {
         val now = System.currentTimeMillis()
         progressRepository.recordPracticeSession(
@@ -481,7 +517,8 @@ class ProgressEngine(
                 durationSeconds = durationSeconds,
                 isPlaceholderSession = true,
                 summaryFa = noteFa,
-                repetitionCount = 0
+                repetitionCount = 0,
+                instrumentSnapshot = instrumentSnapshot
             )
         )
         progressRepository.appendHistory(

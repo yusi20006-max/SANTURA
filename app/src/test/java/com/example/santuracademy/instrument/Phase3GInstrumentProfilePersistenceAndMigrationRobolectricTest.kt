@@ -38,7 +38,11 @@ class Phase3GInstrumentProfilePersistenceAndMigrationRobolectricTest {
         val dbName = "phase3g_persistence_${System.nanoTime()}.db"
 
         val db1 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
-            .addMigrations(SanturAcademyDatabase.MIGRATION_1_2, SanturAcademyDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SanturAcademyDatabase.MIGRATION_1_2,
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
+            )
             .allowMainThreadQueries()
             .build()
 
@@ -82,7 +86,11 @@ class Phase3GInstrumentProfilePersistenceAndMigrationRobolectricTest {
 
         // Reopen database simulating full app restart
         val db2 = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
-            .addMigrations(SanturAcademyDatabase.MIGRATION_1_2, SanturAcademyDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SanturAcademyDatabase.MIGRATION_1_2,
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
+            )
             .allowMainThreadQueries()
             .build()
         val repo2 = RoomSanturInstrumentProfileRepository(db2.instrumentProfileDao())
@@ -106,7 +114,7 @@ class Phase3GInstrumentProfilePersistenceAndMigrationRobolectricTest {
     }
 
     @Test
-    fun `explicit migration v2 to v3 preserves all existing learner, completion, progress, and practice rows`() = runTest {
+    fun `explicit migration v2 to v4 preserves all existing learner, completion, progress, and practice rows`() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val dbName = "phase3g_migration_v2_v3_${System.nanoTime()}.db"
         val dbFile = context.getDatabasePath(dbName)
@@ -250,9 +258,13 @@ class Phase3GInstrumentProfilePersistenceAndMigrationRobolectricTest {
         sqlite.version = 2
         sqlite.close()
 
-        // 2. Open with Room v3 and explicit MIGRATION_2_3 (NO destructive fallback)
+        // 2. Open with the current schema through the explicit migration chain (NO destructive fallback)
         val migratedDb = Room.databaseBuilder(context, SanturAcademyDatabase::class.java, dbName)
-            .addMigrations(SanturAcademyDatabase.MIGRATION_1_2, SanturAcademyDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SanturAcademyDatabase.MIGRATION_1_2,
+                SanturAcademyDatabase.MIGRATION_2_3,
+                SanturAcademyDatabase.MIGRATION_3_4
+            )
             .allowMainThreadQueries()
             .build()
 
