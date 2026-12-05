@@ -222,7 +222,14 @@ class SanturAcademyViewModel(
             profiles.firstOrNull { it.profileId == targetId }
                 ?: profiles.firstOrNull { it.profileId == BuiltInSanturProfiles.GENERIC_9_KHARAK_ID }
                 ?: profiles.firstOrNull()
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+                // The audio pipeline must never receive a null profile while built-ins are seeding.
+                // This canonical fallback is DRAFT/PENDING and has no musical mapping.
+                ?: BuiltInSanturProfiles.genericNineKharakProfile()
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            BuiltInSanturProfiles.genericNineKharakProfile()
+        )
 
     val activeTargetProfile: StateFlow<InstrumentTargetProfile?> =
         combine(availableTargetProfiles, activeInstrument) { targets, instrument ->
