@@ -139,6 +139,28 @@ class Phase4EExpertApprovalGuardTest {
     }
 
     @Test
+    fun `full approval rejects an empty mapping section`() {
+        val base = profile()
+        val withEmptySection = base.copy(
+            musicalMapping = base.musicalMapping!!.copy(
+                sections = base.musicalMapping.sections + MusicalMappingSectionSpec(
+                    sectionId = "empty_section",
+                    titleFa = "Empty fixture section",
+                    entries = emptyList()
+                )
+            )
+        )
+        val result = InstrumentProfileValidationService.applyExpertValidation(
+            profile = withEmptySection,
+            scope = ValidationScope.MUSICAL_MAPPING_FULL,
+            provenance = provenance(ValidationScope.MUSICAL_MAPPING_FULL),
+            nowEpochMs = approvalTime
+        )
+
+        assertTrue(result is ValidationActionResult.Rejected)
+    }
+
+    @Test
     fun `approval provenance cannot be dated in the future`() {
         val result = InstrumentProfileValidationService.applyExpertValidation(
             profile = profile(),
