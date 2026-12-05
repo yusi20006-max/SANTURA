@@ -458,13 +458,14 @@ object InstrumentProfileValidationService {
                     return ValidationActionResult.Rejected("بخش نگاشت با شناسه $targetSectionId یافت نشد.")
                 }
                 if (scope == ValidationScope.MUSICAL_MAPPING_FULL &&
-                    mapping.allEntries().any { entry ->
-                        entry.expectedFrequencyHz == null ||
-                            !entry.expectedFrequencyHz.isFinite() ||
-                            entry.expectedFrequencyHz <= 0.0
-                    }
+                    (mapping.sections.any { it.entries.isEmpty() } ||
+                        mapping.allEntries().any { entry ->
+                            entry.expectedFrequencyHz == null ||
+                                !entry.expectedFrequencyHz.isFinite() ||
+                                entry.expectedFrequencyHz <= 0.0
+                        })
                 ) {
-                    return ValidationActionResult.Rejected("تأیید کامل نیازمند مقدار فرکانس معتبر برای تمام ورودی‌های نگاشت است.")
+                    return ValidationActionResult.Rejected("تأیید کامل نیازمند حداقل یک ورودی و فرکانس معتبر برای تمام بخش‌ها و ورودی‌های نگاشت است.")
                 }
                 if (scope == ValidationScope.MUSICAL_MAPPING_PARTIAL) {
                     val section = mapping.sections.first { it.sectionId == targetSectionId }
