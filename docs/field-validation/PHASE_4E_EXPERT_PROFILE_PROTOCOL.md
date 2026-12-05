@@ -102,14 +102,40 @@ returns `UNKNOWN_MAPPING` for those slots (`Phase3H … D4`).
 | Expert form/template exists | **This document §2** |
 | A real expert has approved a real instrument's mapping | `PENDING_EXPERT_VALIDATION` — requires a santur expert + real instrument |
 
-## 5. Limitations (fixed, honest)
+## 5. Technical approval guards
 
-- No expert has reviewed anything; no `ValidationProvenance` with a real expert identity exists in
-  the product. The template in §2 is empty by design.
-- This protocol does not invent tuning, note or kharak values anywhere; filling §2C is the expert's
-  work in the dedicated phase (issue #6 dependency).
-- `PENDING_EXPERT_VALIDATION` is a real, permanent state of the shipped profiles — it is not a
-  placeholder to be cleared without the §2 form.
+The approval service rejects ambiguous or inconsistent approval requests before changing profile
+state:
+
+- `MUSICAL_MAPPING_PARTIAL` requires an explicit section ID. Optional entry IDs must be non-empty
+  and belong to that section.
+- `MUSICAL_MAPPING_FULL` cannot be narrowed to a section or entry. Every mapping entry must have a
+  finite, positive expected frequency before full approval.
+- Structural approval rejects invalid structural input and cannot accept mapping-section selectors.
+- Mapping approval validates the profile/mapping structure before applying provenance.
+- Approval timestamps must be positive and cannot be later than the approval operation timestamp.
+- Regression coverage lives in `Phase4EExpertApprovalGuardTest`; fixture names, references and
+  frequencies in that test are synthetic and are not santur reference data.
+
+These checks prevent a partial approval from being accidentally recorded as full, and prevent a
+full approval request from silently validating only a subset.
+
+## 6. Trust boundary and limitations
+
+- No expert has reviewed anything; no real `ValidationProvenance` exists in the shipped profiles.
+  The form remains empty by design.
+- Expert name, role and source reference are recorded as supplied metadata. The offline application
+  does **not** independently authenticate the person's identity, verify professional credentials,
+  validate a source URL/document, or cryptographically sign the approval. A `VALIDATED` state
+  therefore means the approval record passed the application's integrity and version/scope checks;
+  it is not, by itself, proof of a person's identity or external accreditation.
+- Before production use of real approvals, the review package must be checked against the original
+  evidence by a trusted project maintainer. If stronger assurance is required, a future workflow
+  must add signed evidence or an independently controlled reviewer identity mechanism.
+- This protocol does not invent tuning, note, kharak or acoustic values. Filling §2 from a real
+  instrument and expert review remains outside software-only completion.
+- `PENDING_EXPERT_VALIDATION` is a real state of the shipped profiles. It must not be cleared
+  without the completed form and evidence review.
 
 **Issue #6 stays open until §2 is executed with a real expert (at minimum for structural scope) and
-the resulting provenance is recorded.**
+the resulting provenance is reviewed and recorded.**
