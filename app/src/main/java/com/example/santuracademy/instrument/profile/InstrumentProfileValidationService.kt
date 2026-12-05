@@ -373,6 +373,42 @@ object InstrumentProfileValidationService {
         if (provenance.validationScope != scope) {
             return ValidationActionResult.Rejected("حوزه اعتبارسنجی در شناسنامه با حوزه درخواستی مطابقت ندارد.")
         }
+        if (nowEpochMs <= 0L || provenance.validatedAtEpochMs > nowEpochMs) {
+            return ValidationActionResult.Rejected("زمان ثبت تأیید معتبر نیست یا در آینده قرار دارد.")
+        }
+
+        val structuralErrors = validateProfileInput(
+            nameFa = profile.nameFa,
+            creatorNameFa = profile.creatorNameFa,
+            structuralSpec = profile.structuralSpec,
+            musicalMapping = null
+        )
+        if (structuralErrors.isNotEmpty()) {
+            return ValidationActionResult.Rejected(structuralErrors.first())
+        }
+
+        when (scope) {
+            ValidationScope.STRUCTURAL_SPEC,
+            ValidationScope.STRING_GROUP_SPEC,
+            ValidationScope.INDIVIDUAL_STRING_SPEC -> {
+                if (targetSectionId != null || targetEntryIds != null) {
+                    return ValidationActionResult.Rejected("دامنه بخش یا ورودی فقط برای تأیید نگاشت موسیقایی مجاز است.")
+                }
+            }
+            ValidationScope.MUSICAL_MAPPING_PARTIAL -> {
+                if (targetSectionId.isNullOrBlank()) {
+                    return ValidationActionResult.Rejected("برای تأیید جزئی باید شناسه دقیق بخش مشخص شود.")
+                }
+                if (targetEntryIds != null && targetEntryIds.isEmpty()) {
+                    return ValidationActionResult.Rejected("فهرست ورودی‌های تأیید جزئی نمی‌تواند خالی باشد.")
+                }
+            }
+            ValidationScope.MUSICAL_MAPPING_FULL -> {
+                if (targetSectionId != null || targetEntryIds != null) {
+                    return ValidationActionResult.Rejected("تأیید کامل نمی‌تواند به بخش یا ورودی محدود شود؛ از دامنه تأیید جزئی استفاده کنید.")
+                }
+            }
+        }
 
         return when (scope) {
             ValidationScope.STRUCTURAL_SPEC,
@@ -409,8 +445,44 @@ object InstrumentProfileValidationService {
                 if (mapping.sections.isEmpty()) {
                     return ValidationActionResult.Rejected("هیچ بخش نگاشت موسیقایی در این پروفایل ثبت نشده است.")
                 }
+                val mappingErrors = validateProfileInput(
+                    nameFa = profile.nameFa,
+                    creatorNameFa = profile.creatorNameFa,
+                    structuralSpec = profile.structuralSpec,
+                    musicalMapping = mapping
+                )
+                if (mappingErrors.isNotEmpty()) {
+                    return ValidationActionResult.Rejected(mappingErrors.first())
+                }
                 if (targetSectionId != null && mapping.sections.none { it.sectionId == targetSectionId }) {
                     return ValidationActionResult.Rejected("بخش نگاشت با شناسه $targetSectionId یافت نشد.")
+                }
+                if (scope == ValidationScope.MUSICAL_MAPPING_FULL &&
+                    (mapping.sections.any { it.entries.isEmpty() } ||
+                        mapping.allEntries().any { entry ->
+                            entry.expectedFrequencyHz == null ||
+                                !entry.expectedFrequencyHz.isFinite() ||
+                                entry.expectedFrequencyHz <= 0.0
+                        })
+                ) {
+                    return ValidationActionResult.Rejected("تأیید کامل نیازمند حداقل یک ورودی و فرکانس معتبر برای تمام بخش‌ها و ورودی‌های نگاشت است.")
+                }
+                if (scope == ValidationScope.MUSICAL_MAPPING_PARTIAL) {
+                    val section = mapping.sections.first { it.sectionId == targetSectionId }
+                    val selectedIds = targetEntryIds ?: section.entries.map { it.entryId }.toSet()
+                    val sectionIds = section.entries.map { it.entryId }.toSet()
+                    if (!sectionIds.containsAll(selectedIds)) {
+                        return ValidationActionResult.Rejected("فهرست ورودی‌های انتخاب‌شده شامل شناسه‌ای خارج از بخش تعیین‌شده است.")
+                    }
+                    val selectedEntries = section.entries.filter { it.entryId in selectedIds }
+                    if (selectedEntries.isEmpty() || selectedEntries.any { entry ->
+                            entry.expectedFrequencyHz == null ||
+                                !entry.expectedFrequencyHz.isFinite() ||
+                                entry.expectedFrequencyHz <= 0.0
+                        }
+                    ) {
+                        return ValidationActionResult.Rejected("تمام ورودی‌های انتخاب‌شده باید فرکانس معتبر داشته باشند.")
+                    }
                 }
 
                 var validatedAtLeastOneEntry = false
