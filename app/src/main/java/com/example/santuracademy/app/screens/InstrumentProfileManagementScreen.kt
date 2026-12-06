@@ -71,6 +71,7 @@ import com.example.santuracademy.instrument.profile.InstrumentProfileCategory
 import com.example.santuracademy.instrument.profile.InstrumentProfileValidationService
 import com.example.santuracademy.instrument.profile.ProfileValidationReport
 import com.example.santuracademy.instrument.profile.SanturInstrumentProfile
+import com.example.santuracademy.instrument.profile.ValidationScope
 
 /**
  * Phase 3-G: Instrument Profile & Expert Validation Management Screen.
@@ -111,6 +112,8 @@ fun InstrumentProfileManagementScreen(
         expectedFrequencyHz: Double?
     ) -> Unit,
     onSubmitForExpertValidation: (String) -> Unit,
+    onApproveExpertValidation: (String, ValidationScope, String, String, String, String, String, String?) -> Unit = { _, _, _, _, _, _, _, _ -> },
+    onRejectExpertValidation: (String, ValidationScope, String, String, String?) -> Unit = { _, _, _, _, _ -> },
     onNavigateBack: () -> Unit
 ) {
     var inspectedProfileId by remember(activeProfile?.profileId) {
@@ -120,6 +123,7 @@ fun InstrumentProfileManagementScreen(
     var editingProfile by remember { mutableStateOf<SanturInstrumentProfile?>(null) }
     var deletingProfile by remember { mutableStateOf<SanturInstrumentProfile?>(null) }
     var mappingTargetProfile by remember { mutableStateOf<SanturInstrumentProfile?>(null) }
+    var reviewingProfile by remember { mutableStateOf<SanturInstrumentProfile?>(null) }
 
     val inspectedProfile = profiles.firstOrNull { it.profileId == inspectedProfileId }
         ?: activeProfile
@@ -256,7 +260,8 @@ fun InstrumentProfileManagementScreen(
                         profile = inspectedProfile,
                         report = inspectedReport,
                         onAddDraftMapping = { mappingTargetProfile = inspectedProfile },
-                        onSubmitForValidation = { onSubmitForExpertValidation(inspectedProfile.profileId) }
+                        onSubmitForValidation = { onSubmitForExpertValidation(inspectedProfile.profileId) },
+                        onOpenExpertReview = { reviewingProfile = inspectedProfile }
                     )
                 }
 
@@ -358,6 +363,24 @@ fun InstrumentProfileManagementScreen(
             onSave = { groupId, labelFa, freqHz ->
                 onAddDraftMappingEntry(target.profileId, groupId, labelFa, freqHz)
                 mappingTargetProfile = null
+            }
+        )
+    }
+
+    reviewingProfile?.let { target ->
+        ExpertValidationReviewDialog(
+            profile = target,
+            onDismiss = { reviewingProfile = null },
+            onApprove = { scope, expertName, expertRole, sourceTitle, sourceReference, notesFa, sectionId ->
+                onApproveExpertValidation(
+                    target.profileId, scope, expertName, expertRole, sourceTitle,
+                    sourceReference, notesFa, sectionId
+                )
+                reviewingProfile = null
+            },
+            onReject = { scope, expertName, reasonFa, sectionId ->
+                onRejectExpertValidation(target.profileId, scope, expertName, reasonFa, sectionId)
+                reviewingProfile = null
             }
         )
     }
@@ -714,7 +737,8 @@ private fun ProfileMappingStatusCard(
     profile: SanturInstrumentProfile,
     report: ProfileValidationReport,
     onAddDraftMapping: () -> Unit,
-    onSubmitForValidation: () -> Unit
+    onSubmitForValidation: () -> Unit,
+    onOpenExpertReview: () -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -822,6 +846,23 @@ private fun ProfileMappingStatusCard(
                             Text("ارسال برای بررسی")
                         }
                     }
+                }
+            }
+
+            val hasPendingReview =
+                profile.overallValidationStatus == ExpertValidationStatus.PENDING_EXPERT_VALIDATION ||
+                    profile.structuralValidationStatus == ExpertValidationStatus.PENDING_EXPERT_VALIDATION ||
+                    profile.musicalMapping?.sections?.any {
+                        it.validationStatus == ExpertValidationStatus.PENDING_EXPERT_VALIDATION
+                    } == true
+            if (!profile.isSystemProfile && hasPendingReview) {
+                OutlinedButton(
+                    onClick = onOpenExpertReview,
+                    modifier = Modifier.fillMaxWidth().height(48.dp)
+                        .testTag("open_expert_review_button"),
+                    border = BorderStroke(1.dp, SanturColors.StudioBrightTeal)
+                ) {
+                    Text("ثبت نتیجه بررسی متخصص", color = SanturColors.StudioTextPrimary)
                 }
             }
         }
