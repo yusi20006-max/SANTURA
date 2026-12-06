@@ -307,6 +307,40 @@ class Phase3GInstrumentProfileModelAndValidationTest {
     }
 
     @Test
+    fun `partial rejection affects only its section and leaves other sections reviewable`() {
+        val draft = createDraftProfileWithTwoSections()
+        val rejected = (InstrumentProfileValidationService.rejectProfileOrSection(
+            profile = draft,
+            scope = ValidationScope.MUSICAL_MAPPING_PARTIAL,
+            expertName = "استاد بررسی‌کننده",
+            reasonFa = "نیازمند اندازه‌گیری مجدد",
+            targetSectionId = "sec_zard"
+        ) as ValidationActionResult.Success).updatedProfile
+
+        assertEquals(ExpertValidationStatus.DRAFT, rejected.structuralValidationStatus)
+        assertEquals(ExpertValidationStatus.PENDING_EXPERT_VALIDATION, rejected.overallValidationStatus)
+        assertEquals(
+            ExpertValidationStatus.REJECTED,
+            rejected.musicalMapping?.sections?.first { it.sectionId == "sec_zard" }?.validationStatus
+        )
+        assertEquals(
+            ExpertValidationStatus.DRAFT,
+            rejected.musicalMapping?.sections?.first { it.sectionId == "sec_sefid" }?.validationStatus
+        )
+
+        val otherSectionApproval = InstrumentProfileValidationService.applyExpertValidation(
+            profile = rejected,
+            scope = ValidationScope.MUSICAL_MAPPING_PARTIAL,
+            provenance = validProvenance(version = 1, scope = ValidationScope.MUSICAL_MAPPING_PARTIAL),
+            targetSectionId = "sec_sefid"
+        )
+        assertTrue(
+            "A rejected partial section must not block approval of a different section.",
+            otherSectionApproval is ValidationActionResult.Success
+        )
+    }
+
+    @Test
     fun `rejected, superseded, and demonstration profiles are strictly unusable`() {
         val draft = createDraftProfileWithTwoSections()
         val rejected = (InstrumentProfileValidationService.rejectProfileOrSection(
@@ -317,7 +351,29 @@ class Phase3GInstrumentProfileModelAndValidationTest {
         ) as ValidationActionResult.Success).updatedProfile
 
         assertEquals(ExpertValidationStatus.REJECTED, rejected.overallValidationStatus)
+        assertEquals(
+            "Rejecting the musical mapping must not reject the independent structural specification.",
+            ExpertValidationStatus.DRAFT,
+            rejected.structuralValidationStatus
+        )
+        assertTrue(rejected.musicalMapping?.sections?.all {
+            it.validationStatus == ExpertValidationStatus.REJECTED
+        } == true)
         assertFalse(InstrumentProfileValidationService.evaluateProfile(rejected).isMusicalMappingUsable)
+
+        val structuralApproval = InstrumentProfileValidationService.applyExpertValidation(
+            profile = rejected,
+            scope = ValidationScope.STRUCTURAL_SPEC,
+            provenance = validProvenance(version = 1, scope = ValidationScope.STRUCTURAL_SPEC)
+        )
+        assertTrue(
+            "Rejecting musical mapping must not block an independent structural review.",
+            structuralApproval is ValidationActionResult.Success
+        )
+        val structurallyReviewed = (structuralApproval as ValidationActionResult.Success).updatedProfile
+        assertEquals(ExpertValidationStatus.VALIDATED, structurallyReviewed.structuralValidationStatus)
+        assertEquals(ExpertValidationStatus.REJECTED, structurallyReviewed.overallValidationStatus)
+        assertFalse(InstrumentProfileValidationService.evaluateProfile(structurallyReviewed).isMusicalMappingUsable)
 
         val validated = (InstrumentProfileValidationService.applyExpertValidation(
             profile = draft,

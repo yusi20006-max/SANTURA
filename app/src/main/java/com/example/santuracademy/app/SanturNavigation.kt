@@ -502,6 +502,27 @@ fun SanturAcademyApp(
                                 onSubmitForExpertValidation = { profileId ->
                                     viewModel.submitInstrumentProfileForExpertValidation(profileId)
                                 },
+                                onApproveExpertValidation = { profileId, scope, expertName, expertRole, sourceTitle, sourceReference, notesFa, sectionId ->
+                                    viewModel.approveInstrumentProfileValidation(
+                                        profileId = profileId,
+                                        scope = scope,
+                                        expertName = expertName,
+                                        expertRole = expertRole,
+                                        sourceTitle = sourceTitle,
+                                        sourceReference = sourceReference,
+                                        notesFa = notesFa,
+                                        targetSectionId = sectionId
+                                    )
+                                },
+                                onRejectExpertValidation = { profileId, scope, expertName, reasonFa, sectionId ->
+                                    viewModel.rejectInstrumentProfileValidation(
+                                        profileId = profileId,
+                                        scope = scope,
+                                        expertName = expertName,
+                                        reasonFa = reasonFa,
+                                        targetSectionId = sectionId
+                                    )
+                                },
                                 onNavigateBack = { navController.popBackStack() }
                             )
                         }

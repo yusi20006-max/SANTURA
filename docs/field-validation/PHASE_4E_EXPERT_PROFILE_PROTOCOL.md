@@ -1,6 +1,6 @@
 # Phase 4-E: Expert Instrument Profile Validation Workflow
 
-**Status:** infrastructure and template complete; **no expert approval exists yet**. Every musical
+**Status:** governance infrastructure, registration template, and in-app review workflow complete; **no real expert approval exists yet**. Every musical
 profile in the product is `DRAFT` or `PENDING_EXPERT_VALIDATION`; nothing is claimed as `VALIDATED`.
 Real musical approval requires a santur expert and a real instrument and stays
 `PENDING_EXPERT_VALIDATION` (this issue).
@@ -119,6 +119,18 @@ state:
 
 These checks prevent a partial approval from being accidentally recorded as full, and prevent a
 full approval request from silently validating only a subset.
+
+## 5.1 In-app review workflow
+
+The profile-management screen now exposes the local review path for profiles submitted for review:
+
+1. **Submit:** the app records structural review and, when mapping sections exist, a separate full-mapping review request. Both remain pending and unusable for recognition.
+2. **Choose scope:** the reviewer selects structural specification, string-group specification, individual-string specification, one mapping section, or the full mapping.
+3. **Record approval:** the form requires reviewer name, stated role/qualification, source title, and source reference. The app binds the record to the current profile version and records the local timestamp; optional notes capture limitations.
+4. **Record rejection:** the form requires a reviewer name and reason. A partial mapping rejection affects only the selected section; full mapping rejection does not mark the independent structural specification rejected.
+5. **Audit:** each accepted transition is appended to the profile validation history and persisted locally.
+
+The review UI is a provenance-entry workflow, not an identity-verification or remote expert-signature service. A reviewer must be physically/organizationally trusted outside the app, and the recorded evidence must be checked by the project maintainer.
 
 ## 6. Trust boundary and limitations
 

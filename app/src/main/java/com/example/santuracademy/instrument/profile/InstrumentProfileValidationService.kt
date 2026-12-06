@@ -359,8 +359,10 @@ object InstrumentProfileValidationService {
         if (profile.category == InstrumentProfileCategory.DEMONSTRATION) {
             return ValidationActionResult.Rejected("پروفایل نمایشی هرگز نمی‌تواند تأیید تخصصی دریافت کند.")
         }
-        if (profile.overallValidationStatus == ExpertValidationStatus.REJECTED) {
-            return ValidationActionResult.Rejected("پروفایل ردشده تا پیش از ویرایش و ایجاد نسخه جدید قابل تأیید نیست.")
+        val isMusicalMappingScope = scope == ValidationScope.MUSICAL_MAPPING_PARTIAL ||
+            scope == ValidationScope.MUSICAL_MAPPING_FULL
+        if (isMusicalMappingScope && profile.overallValidationStatus == ExpertValidationStatus.REJECTED) {
+            return ValidationActionResult.Rejected("نگاشت موسیقایی ردشده تا پیش از ویرایش و ایجاد نسخه جدید قابل تأیید نیست.")
         }
         if (profile.overallValidationStatus == ExpertValidationStatus.SUPERSEDED) {
             return ValidationActionResult.Rejected("نسخه قدیمی (منسوخ) قابل تأیید نیست.")
@@ -576,12 +578,94 @@ object InstrumentProfileValidationService {
         if (expertName.isBlank() || reasonFa.isBlank()) {
             return ValidationActionResult.Rejected("نام متخصص و علت رد اعتبارسنجی باید مشخص باشد.")
         }
+        if (nowEpochMs <= 0L) {
+            return ValidationActionResult.Rejected("زمان ثبت رد اعتبارسنجی معتبر نیست.")
+        }
+
+        val isMappingScope = scope == ValidationScope.MUSICAL_MAPPING_PARTIAL ||
+            scope == ValidationScope.MUSICAL_MAPPING_FULL
+        if (scope == ValidationScope.MUSICAL_MAPPING_PARTIAL) {
+            if (targetSectionId.isNullOrBlank()) {
+                return ValidationActionResult.Rejected("برای رد جزئی باید شناسه دقیق بخش مشخص شود.")
+            }
+            if (profile.musicalMapping?.sections?.none { it.sectionId == targetSectionId } != false) {
+                return ValidationActionResult.Rejected("بخش نگاشت برای رد جزئی یافت نشد.")
+            }
+        } else if (targetSectionId != null) {
+            return ValidationActionResult.Rejected("شناسه بخش فقط برای رد جزئی نگاشت موسیقایی مجاز است.")
+        }
+
+        val previousStatus = when {
+            scope == ValidationScope.STRUCTURAL_SPEC ||
+                scope == ValidationScope.STRING_GROUP_SPEC ||
+                scope == ValidationScope.INDIVIDUAL_STRING_SPEC -> profile.structuralValidationStatus
+            scope == ValidationScope.MUSICAL_MAPPING_PARTIAL ->
+                profile.musicalMapping?.sections?.firstOrNull { it.sectionId == targetSectionId }?.validationStatus
+            else -> profile.overallValidationStatus
+        }
+
+        val updatedMapping = if (!isMappingScope) {
+            profile.musicalMapping
+        } else {
+            profile.musicalMapping?.let { mapping ->
+                mapping.copy(
+                    sections = mapping.sections.map { section ->
+                        val shouldReject = scope == ValidationScope.MUSICAL_MAPPING_FULL ||
+                            section.sectionId == targetSectionId
+                        if (!shouldReject) {
+                            section
+                        } else {
+                            section.copy(
+                                validationStatus = ExpertValidationStatus.REJECTED,
+                                validatedProfileVersion = null,
+                                provenance = null,
+                                entries = section.entries.map { entry ->
+                                    entry.copy(
+                                        validationStatus = ExpertValidationStatus.REJECTED,
+                                        validatedProfileVersion = null,
+                                        provenance = null
+                                    )
+                                }
+                            )
+                        }
+                    }
+                )
+            }
+        }
+
+        val updatedOverall = when (scope) {
+            ValidationScope.STRUCTURAL_SPEC,
+            ValidationScope.STRING_GROUP_SPEC,
+            ValidationScope.INDIVIDUAL_STRING_SPEC -> {
+                if (profile.musicalMapping?.sections?.any {
+                        it.validationStatus == ExpertValidationStatus.PENDING_EXPERT_VALIDATION ||
+                            it.validationStatus == ExpertValidationStatus.VALIDATED ||
+                            it.validationStatus == ExpertValidationStatus.DRAFT
+                    } == true
+                ) profile.overallValidationStatus else ExpertValidationStatus.REJECTED
+            }
+            ValidationScope.MUSICAL_MAPPING_FULL -> ExpertValidationStatus.REJECTED
+            ValidationScope.MUSICAL_MAPPING_PARTIAL -> {
+                val remainingSections = updatedMapping?.sections.orEmpty().filter {
+                    it.sectionId != targetSectionId
+                }
+                when {
+                    remainingSections.any { it.validationStatus == ExpertValidationStatus.VALIDATED } ->
+                        profile.overallValidationStatus
+                    remainingSections.any {
+                        it.validationStatus == ExpertValidationStatus.PENDING_EXPERT_VALIDATION ||
+                            it.validationStatus == ExpertValidationStatus.DRAFT
+                    } -> ExpertValidationStatus.PENDING_EXPERT_VALIDATION
+                    else -> ExpertValidationStatus.REJECTED
+                }
+            }
+        }
 
         val audit = ValidationAuditRecord(
             recordId = "audit_${UUID.randomUUID()}",
             profileId = profile.profileId,
             profileVersion = profile.version,
-            previousStatus = profile.overallValidationStatus,
+            previousStatus = previousStatus,
             newStatus = ExpertValidationStatus.REJECTED,
             scope = scope,
             targetSectionId = targetSectionId,
@@ -590,68 +674,24 @@ object InstrumentProfileValidationService {
             timestampEpochMs = nowEpochMs
         )
 
-        val updatedMapping = profile.musicalMapping?.let { mapping ->
-            if (targetSectionId != null) {
-                mapping.copy(
-                    sections = mapping.sections.map { section ->
-                        if (section.sectionId == targetSectionId) {
-                            section.copy(
-                                validationStatus = ExpertValidationStatus.REJECTED,
-                                validatedProfileVersion = null,
-                                provenance = null,
-                                entries = section.entries.map {
-                                    it.copy(
-                                        validationStatus = ExpertValidationStatus.REJECTED,
-                                        validatedProfileVersion = null,
-                                        provenance = null
-                                    )
-                                }
-                            )
-                        } else {
-                            section
-                        }
-                    }
-                )
-            } else {
-                mapping.copy(
-                    sections = mapping.sections.map { section ->
-                        section.copy(
-                            validationStatus = ExpertValidationStatus.REJECTED,
-                            validatedProfileVersion = null,
-                            provenance = null,
-                            entries = section.entries.map {
-                                it.copy(
-                                    validationStatus = ExpertValidationStatus.REJECTED,
-                                    validatedProfileVersion = null,
-                                    provenance = null
-                                )
-                            }
-                        )
-                    }
-                )
-            }
-        }
-
-        val updatedOverall = if (targetSectionId == null) {
-            ExpertValidationStatus.REJECTED
-        } else {
-            val remainingValidated = updatedMapping?.sections?.any {
-                it.validationStatus == ExpertValidationStatus.VALIDATED
-            } == true
-            if (remainingValidated) profile.overallValidationStatus else ExpertValidationStatus.REJECTED
-        }
-
+        val isStructuralScope = scope == ValidationScope.STRUCTURAL_SPEC ||
+            scope == ValidationScope.STRING_GROUP_SPEC ||
+            scope == ValidationScope.INDIVIDUAL_STRING_SPEC
         return ValidationActionResult.Success(
             profile.copy(
-                structuralValidationStatus = if (targetSectionId == null) {
+                structuralValidationStatus = if (isStructuralScope) {
                     ExpertValidationStatus.REJECTED
                 } else {
                     profile.structuralValidationStatus
                 },
-                structuralProvenance = if (targetSectionId == null) null else profile.structuralProvenance,
+                structuralProvenance = if (isStructuralScope) null else profile.structuralProvenance,
                 musicalMapping = updatedMapping,
                 overallValidationStatus = updatedOverall,
-                overallProvenance = if (updatedOverall == ExpertValidationStatus.REJECTED) null else profile.overallProvenance,
+                overallProvenance = if (updatedOverall == ExpertValidationStatus.REJECTED) {
+                    null
+                } else {
+                    profile.overallProvenance
+                },
                 updatedAtEpochMs = nowEpochMs,
                 validationHistory = profile.validationHistory + audit
             )
