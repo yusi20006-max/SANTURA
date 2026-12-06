@@ -359,8 +359,10 @@ object InstrumentProfileValidationService {
         if (profile.category == InstrumentProfileCategory.DEMONSTRATION) {
             return ValidationActionResult.Rejected("پروفایل نمایشی هرگز نمی‌تواند تأیید تخصصی دریافت کند.")
         }
-        if (profile.overallValidationStatus == ExpertValidationStatus.REJECTED) {
-            return ValidationActionResult.Rejected("پروفایل ردشده تا پیش از ویرایش و ایجاد نسخه جدید قابل تأیید نیست.")
+        val isMusicalMappingScope = scope == ValidationScope.MUSICAL_MAPPING_PARTIAL ||
+            scope == ValidationScope.MUSICAL_MAPPING_FULL
+        if (isMusicalMappingScope && profile.overallValidationStatus == ExpertValidationStatus.REJECTED) {
+            return ValidationActionResult.Rejected("نگاشت موسیقایی ردشده تا پیش از ویرایش و ایجاد نسخه جدید قابل تأیید نیست.")
         }
         if (profile.overallValidationStatus == ExpertValidationStatus.SUPERSEDED) {
             return ValidationActionResult.Rejected("نسخه قدیمی (منسوخ) قابل تأیید نیست.")
