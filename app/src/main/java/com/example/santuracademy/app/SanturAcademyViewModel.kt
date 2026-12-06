@@ -42,6 +42,7 @@ import com.example.santuracademy.instrument.profile.StringPositionTarget
 import com.example.santuracademy.instrument.profile.TargetValidationStatus
 import com.example.santuracademy.instrument.profile.ValidationActionResult
 import com.example.santuracademy.instrument.profile.ValidationScope
+import com.example.santuracademy.instrument.profile.ValidationProvenance
 import com.example.santuracademy.learner.LearnerProfile
 import com.example.santuracademy.learner.LearnerTrack
 import com.example.santuracademy.learner.LearningPreferences
@@ -899,22 +900,104 @@ class SanturAcademyViewModel(
     fun submitInstrumentProfileForExpertValidation(profileId: String) {
         viewModelScope.launch {
             val existing = container.governedInstrumentProfileRepository.getProfileById(profileId) ?: return@launch
-            when (
-                val transition = InstrumentProfileValidationService.submitForExpertValidation(
-                    profile = existing,
-                    scope = if (existing.musicalMapping != null) {
-                        ValidationScope.MUSICAL_MAPPING_FULL
-                    } else {
-                        ValidationScope.STRUCTURAL_SPEC
+            var updatedProfile = existing
+            val scopes = buildList {
+                add(ValidationScope.STRUCTURAL_SPEC)
+                if (existing.musicalMapping?.sections?.isNotEmpty() == true) {
+                    add(ValidationScope.MUSICAL_MAPPING_FULL)
+                }
+            }
+            for (scope in scopes) {
+                when (
+                    val transition = InstrumentProfileValidationService.submitForExpertValidation(
+                        profile = updatedProfile,
+                        scope = scope
+                    )
+                ) {
+                    is ValidationActionResult.Rejected -> {
+                        _statusMessageFa.value = transition.reasonFa
+                        return@launch
                     }
+                    is ValidationActionResult.Success -> updatedProfile = transition.updatedProfile
+                }
+            }
+            when (val saved = container.governedInstrumentProfileRepository.saveGovernedProfile(updatedProfile)) {
+                is ProfileOperationResult.Success ->
+                    _statusMessageFa.value = "دامنه‌های ساختاری و نگاشت موجود برای بررسی متخصص ثبت شدند؛ هیچ‌کدام هنوز تأییدشده نیستند."
+                is ProfileOperationResult.Failure -> _statusMessageFa.value = saved.reasonFa
+            }
+        }
+    }
+
+    fun approveInstrumentProfileValidation(
+        profileId: String,
+        scope: ValidationScope,
+        expertName: String,
+        expertRole: String,
+        sourceTitle: String,
+        sourceReference: String,
+        notesFa: String,
+        targetSectionId: String? = null
+    ) {
+        viewModelScope.launch {
+            val existing = container.governedInstrumentProfileRepository.getProfileById(profileId) ?: return@launch
+            val now = System.currentTimeMillis()
+            val provenance = ValidationProvenance(
+                sourceTitleFa = sourceTitle,
+                sourceReference = sourceReference,
+                expertName = expertName,
+                expertRoleFa = expertRole,
+                validatedProfileVersion = existing.version,
+                validatedAtEpochMs = now,
+                validationScope = scope,
+                notesFa = notesFa
+            )
+            when (
+                val result = InstrumentProfileValidationService.applyExpertValidation(
+                    profile = existing,
+                    scope = scope,
+                    provenance = provenance,
+                    targetSectionId = targetSectionId,
+                    nowEpochMs = now
                 )
             ) {
-                is ValidationActionResult.Rejected -> {
-                    _statusMessageFa.value = transition.reasonFa
-                }
+                is ValidationActionResult.Rejected -> _statusMessageFa.value = result.reasonFa
                 is ValidationActionResult.Success -> {
-                    container.governedInstrumentProfileRepository.saveGovernedProfile(transition.updatedProfile)
-                    _statusMessageFa.value = "پروفایل در وضعیت «در انتظار بررسی متخصص» ثبت شد."
+                    when (val saved = container.governedInstrumentProfileRepository.saveGovernedProfile(result.updatedProfile)) {
+                        is ProfileOperationResult.Success ->
+                            _statusMessageFa.value = "نتیجه بررسی دامنه «${scope.labelFa}» برای نسخه ${existing.version} ثبت شد؛ شناسنامه واردشده مستقلاً احراز هویت نشده است."
+                        is ProfileOperationResult.Failure -> _statusMessageFa.value = saved.reasonFa
+                    }
+                }
+            }
+        }
+    }
+
+    fun rejectInstrumentProfileValidation(
+        profileId: String,
+        scope: ValidationScope,
+        expertName: String,
+        reasonFa: String,
+        targetSectionId: String? = null
+    ) {
+        viewModelScope.launch {
+            val existing = container.governedInstrumentProfileRepository.getProfileById(profileId) ?: return@launch
+            when (
+                val result = InstrumentProfileValidationService.rejectProfileOrSection(
+                    profile = existing,
+                    scope = scope,
+                    expertName = expertName,
+                    reasonFa = reasonFa,
+                    targetSectionId = targetSectionId
+                )
+            ) {
+                is ValidationActionResult.Rejected -> _statusMessageFa.value = result.reasonFa
+                is ValidationActionResult.Success -> {
+                    when (val saved = container.governedInstrumentProfileRepository.saveGovernedProfile(result.updatedProfile)) {
+                        is ProfileOperationResult.Success ->
+                            _statusMessageFa.value = "رد دامنه «${scope.labelFa}» با علت و سابقه ممیزی ثبت شد."
+                        is ProfileOperationResult.Failure -> _statusMessageFa.value = saved.reasonFa
+                    }
                 }
             }
         }
