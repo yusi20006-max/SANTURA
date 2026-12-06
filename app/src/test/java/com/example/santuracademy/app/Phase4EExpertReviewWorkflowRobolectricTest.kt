@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performScrollTo
 import com.example.santuracademy.app.screens.ExpertValidationReviewDialog
 import com.example.santuracademy.designsystem.SanturAcademyTheme
 import com.example.santuracademy.instrument.profile.BuiltInSanturProfiles
@@ -56,11 +57,11 @@ class Phase4EExpertReviewWorkflowRobolectricTest {
         }
 
         composeRule.onNodeWithTag("expert_validation_review_dialog").assertIsDisplayed()
-        composeRule.onNodeWithTag("expert_name_input").performTextInput("استاد آزمایشی")
-        composeRule.onNodeWithTag("expert_role_input").performTextInput("مدرس سنتور")
-        composeRule.onNodeWithTag("expert_source_title_input").performTextInput("جلسه بررسی ساختار")
-        composeRule.onNodeWithTag("expert_source_reference_input").performTextInput("fixture-session-01")
-        composeRule.onNodeWithTag("expert_validation_notes_input").performTextInput("یادداشت آزمایشی")
+        composeRule.onNodeWithTag("expert_name_input").performScrollTo().performTextInput("استاد آزمایشی")
+        composeRule.onNodeWithTag("expert_role_input").performScrollTo().performTextInput("مدرس سنتور")
+        composeRule.onNodeWithTag("expert_source_title_input").performScrollTo().performTextInput("جلسه بررسی ساختار")
+        composeRule.onNodeWithTag("expert_source_reference_input").performScrollTo().performTextInput("fixture-session-01")
+        composeRule.onNodeWithTag("expert_validation_notes_input").performScrollTo().performTextInput("یادداشت آزمایشی")
         composeRule.onNodeWithTag("record_expert_approval_button").performClick()
 
         assertEquals(ValidationScope.STRUCTURAL_SPEC, approvedScope)
@@ -90,7 +91,7 @@ class Phase4EExpertReviewWorkflowRobolectricTest {
         }
 
         composeRule.onNodeWithTag("expert_name_input").performTextInput("استاد بررسی‌کننده")
-        composeRule.onNodeWithTag("expert_rejection_reason_input").performTextInput("مدرک کافی نیست")
+        composeRule.onNodeWithTag("expert_rejection_reason_input").performScrollTo().performTextInput("مدرک کافی نیست")
         composeRule.onNodeWithTag("record_expert_rejection_button").performClick()
 
         assertEquals(
