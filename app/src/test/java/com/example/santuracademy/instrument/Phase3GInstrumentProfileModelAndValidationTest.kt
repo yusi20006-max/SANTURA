@@ -361,6 +361,20 @@ class Phase3GInstrumentProfileModelAndValidationTest {
         } == true)
         assertFalse(InstrumentProfileValidationService.evaluateProfile(rejected).isMusicalMappingUsable)
 
+        val structuralApproval = InstrumentProfileValidationService.applyExpertValidation(
+            profile = rejected,
+            scope = ValidationScope.STRUCTURAL_SPEC,
+            provenance = validProvenance(version = 1, scope = ValidationScope.STRUCTURAL_SPEC)
+        )
+        assertTrue(
+            "Rejecting musical mapping must not block an independent structural review.",
+            structuralApproval is ValidationActionResult.Success
+        )
+        val structurallyReviewed = (structuralApproval as ValidationActionResult.Success).updatedProfile
+        assertEquals(ExpertValidationStatus.VALIDATED, structurallyReviewed.structuralValidationStatus)
+        assertEquals(ExpertValidationStatus.REJECTED, structurallyReviewed.overallValidationStatus)
+        assertFalse(InstrumentProfileValidationService.evaluateProfile(structurallyReviewed).isMusicalMappingUsable)
+
         val validated = (InstrumentProfileValidationService.applyExpertValidation(
             profile = draft,
             scope = ValidationScope.MUSICAL_MAPPING_FULL,
