@@ -352,9 +352,9 @@ class Phase3GInstrumentProfileModelAndValidationTest {
 
         assertEquals(ExpertValidationStatus.REJECTED, rejected.overallValidationStatus)
         assertEquals(
+            "Rejecting the musical mapping must not reject the independent structural specification.",
             ExpertValidationStatus.DRAFT,
-            rejected.structuralValidationStatus,
-            "Rejecting the musical mapping must not reject the independent structural specification."
+            rejected.structuralValidationStatus
         )
         assertTrue(rejected.musicalMapping?.sections?.all {
             it.validationStatus == ExpertValidationStatus.REJECTED
